@@ -22,7 +22,7 @@ import { PointsProvider, PointsDisplay } from '@/components/points/points-provid
 import { ConfettiProvider } from '@/components/points/confetti-provider';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
-import { CurrencyProvider } from '@/components/finance/currency-provider';
+import { FinanceProvider } from '@/components/finance/finance-provider';
 import { MoodTracker } from '@/components/mood/mood-tracker';
 import { GoalsProvider } from '@/components/goals/goals-provider';
 import { HobbiesProvider } from '@/components/hobbies/hobbies-provider';
@@ -46,7 +46,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <PointsProvider>
         <ConfettiProvider>
-          <CurrencyProvider>
+          <FinanceProvider>
             <GoalsProvider>
               <HobbiesProvider>
                 <StudyProvider>
@@ -121,7 +121,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 </StudyProvider>
               </HobbiesProvider>
             </GoalsProvider>
-          </CurrencyProvider>
+          </FinanceProvider>
         </ConfettiProvider>
       </PointsProvider>
     </ThemeProvider>

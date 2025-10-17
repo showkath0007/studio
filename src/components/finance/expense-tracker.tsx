@@ -40,7 +40,7 @@ import {
 } from '@/components/ui/select';
 import { Download, PlusCircle, Trash2 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { useCurrency } from './currency-provider';
+import { useFinance } from './finance-provider';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -74,7 +74,7 @@ const initialExpenses: Expense[] = [
 
 export default function ExpenseTracker() {
   const [expenses, setExpenses] = useState<Expense[]>(initialExpenses);
-  const { currencySymbol } = useCurrency();
+  const { currencySymbol } = useFinance();
 
   const totalExpenses = useMemo(() => {
     return expenses.reduce((total, expense) => total + expense.amount, 0);

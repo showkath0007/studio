@@ -19,10 +19,10 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { BellRing, Calendar, Wallet, Banknote } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
-import { useCurrency, type Currency } from '@/components/finance/currency-provider';
+import { useFinance, type Currency } from '@/components/finance/finance-provider';
 
 export default function SettingsPage() {
-  const { currency, setCurrency } = useCurrency();
+  const { currency, setCurrency } = useFinance();
 
   return (
     <div className="space-y-6 max-w-2xl">
