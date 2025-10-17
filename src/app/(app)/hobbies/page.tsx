@@ -1,3 +1,4 @@
+
 'use client';
 import { useState } from 'react';
 import {
@@ -10,22 +11,16 @@ import {
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { BookOpen, Sprout, Guitar } from 'lucide-react';
-import type { Hobby } from '@/lib/types';
 import { Plus } from 'lucide-react';
-
-const initialHobbies: Hobby[] = [
-  { id: 'h1', name: 'Reading', icon: BookOpen, description: 'Expand your mind, one page at a time.', log: [60, 30, 45], weeklyGoal: 5 },
-  { id: 'h2', name: 'Gardening', icon: Sprout, description: 'Cultivate your own green space.', log: [45, 60], weeklyGoal: 3 },
-  { id: 'h3', name: 'Playing Guitar', icon: Guitar, description: 'Strum your way to new melodies.', log: [20, 20, 30], weeklyGoal: 4 },
-];
+import type { Hobby } from '@/lib/types';
+import { useHobbies } from '@/components/hobbies/hobbies-provider';
 
 function HobbyCard({ hobby }: { hobby: Hobby }) {
-  const [log, setLog] = useState(hobby.log);
+  const { updateHobbyLog } = useHobbies();
   const [minutes, setMinutes] = useState('');
   const [hours, setHours] = useState('');
 
-  const totalMinutes = log.reduce((a, b) => a + b, 0);
+  const totalMinutes = hobby.log.reduce((a, b) => a + b, 0);
   const progress = Math.min(
     100,
     (totalMinutes / (hobby.weeklyGoal * 60)) * 100
@@ -35,7 +30,7 @@ function HobbyCard({ hobby }: { hobby: Hobby }) {
     e.preventDefault();
     const newMinutes = (parseInt(hours) || 0) * 60 + (parseInt(minutes) || 0);
     if (newMinutes > 0) {
-      setLog([...log, newMinutes]);
+      updateHobbyLog(hobby.id, newMinutes);
       setMinutes('');
       setHours('');
     }
@@ -96,6 +91,7 @@ function HobbyCard({ hobby }: { hobby: Hobby }) {
 }
 
 export default function HobbiesPage() {
+  const { hobbies } = useHobbies();
   return (
     <div className="space-y-6">
       <div>
@@ -105,7 +101,7 @@ export default function HobbiesPage() {
         </p>
       </div>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {initialHobbies.map((hobby) => (
+        {hobbies.map((hobby) => (
           <HobbyCard key={hobby.id} hobby={hobby} />
         ))}
       </div>
