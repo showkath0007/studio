@@ -26,6 +26,7 @@ import { CurrencyProvider } from '@/components/finance/currency-provider';
 import { MoodTracker } from '@/components/mood/mood-tracker';
 import { GoalsProvider } from '@/components/goals/goals-provider';
 import { HobbiesProvider } from '@/components/hobbies/hobbies-provider';
+import PageTransition from '@/components/page-transition';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -109,7 +110,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                       <MoodTracker />
                       <PointsDisplay />
                     </header>
-                    <main className="flex-1 p-4 sm:p-6">{children}</main>
+                    <main className="flex-1 p-4 sm:p-6">
+                      <PageTransition>{children}</PageTransition>
+                    </main>
                   </SidebarInset>
                 </SidebarProvider>
               </HobbiesProvider>
