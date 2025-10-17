@@ -1,6 +1,7 @@
+
 'use client';
 
-import { useState } from 'react';
+import { useEffect } from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -66,12 +67,18 @@ const goalSchema = z.object({
 type GoalFormValues = z.infer<typeof goalSchema>;
 
 interface AddGoalDialogProps {
+  children: React.ReactNode;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   onAddGoal: (newGoal: Goal) => void;
 }
 
-export default function AddGoalDialog({ onAddGoal }: AddGoalDialogProps) {
-  const [open, setOpen] = useState(false);
-
+export default function AddGoalDialog({
+  children,
+  open,
+  onOpenChange,
+  onAddGoal,
+}: AddGoalDialogProps) {
   const form = useForm<GoalFormValues>({
     resolver: zodResolver(goalSchema),
     defaultValues: {
@@ -81,6 +88,12 @@ export default function AddGoalDialog({ onAddGoal }: AddGoalDialogProps) {
       tasks: [{ text: '' }],
     },
   });
+
+  useEffect(() => {
+    if (!open) {
+      form.reset();
+    }
+  }, [open, form]);
 
   const { fields, append, remove } = useFieldArray({
     control: form.control,
@@ -101,15 +114,11 @@ export default function AddGoalDialog({ onAddGoal }: AddGoalDialogProps) {
       })),
     };
     onAddGoal(newGoal);
-    form.reset();
-    setOpen(false);
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button>Add Goal</Button>
-      </DialogTrigger>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>Create a New Goal</DialogTitle>

@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 
 const mockGoals: Goal[] = [
   {
@@ -157,9 +158,11 @@ export default function GoalsPage() {
   const [goals, setGoals] = useState<Goal[]>(mockGoals);
   const [longTermFilter, setLongTermFilter] = useState('All');
   const [dailyFilter, setDailyFilter] = useState('All');
+  const [isAddGoalOpen, setIsAddGoalOpen] = useState(false);
 
   const handleAddGoal = (newGoal: Goal) => {
     setGoals((prevGoals) => [newGoal, ...prevGoals]);
+    setIsAddGoalOpen(false);
   };
 
   const longTermGoals = goals.filter((g) => g.type === 'long-term');
@@ -210,7 +213,13 @@ export default function GoalsPage() {
         </p>
       </div>
       <div className="flex justify-end">
-        <AddGoalDialog onAddGoal={handleAddGoal} />
+        <AddGoalDialog
+          open={isAddGoalOpen}
+          onOpenChange={setIsAddGoalOpen}
+          onAddGoal={handleAddGoal}
+        >
+          <Button onClick={() => setIsAddGoalOpen(true)}>Add Goal</Button>
+        </AddGoalDialog>
       </div>
 
       <div className="space-y-8">
