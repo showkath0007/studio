@@ -1,3 +1,4 @@
+
 'use client';
 import { useState } from 'react';
 import { z } from 'zod';
@@ -38,6 +39,7 @@ import {
 } from '@/components/ui/select';
 import { Download, PlusCircle } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { useCurrency } from './currency-provider';
 
 const expenseSchema = z.object({
   description: z.string().min(2, 'Description is too short.'),
@@ -60,6 +62,7 @@ const initialExpenses: Expense[] = [
 
 export default function ExpenseTracker() {
   const [expenses, setExpenses] = useState<Expense[]>(initialExpenses);
+  const { currency, currencySymbol } = useCurrency();
 
   const form = useForm<z.infer<typeof expenseSchema>>({
     resolver: zodResolver(expenseSchema),
@@ -116,7 +119,7 @@ export default function ExpenseTracker() {
               <div className="grid grid-cols-1 gap-4 md:grid-cols-5">
                 <FormField control={form.control} name="amount" render={({ field }) => (
                   <FormItem className="md:col-span-2">
-                    <FormLabel>Amount (₹)</FormLabel>
+                    <FormLabel>Amount ({currencySymbol})</FormLabel>
                     <FormControl><Input type="number" placeholder="0.00" step="0.01" {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
@@ -175,7 +178,7 @@ export default function ExpenseTracker() {
                         <div className="text-xs text-muted-foreground sm:hidden">{expense.category} - {expense.date}</div>
                       </TableCell>
                       <TableCell className="hidden sm:table-cell">{expense.category}</TableCell>
-                      <TableCell className="text-right">₹{expense.amount.toFixed(2)}</TableCell>
+                      <TableCell className="text-right">{currencySymbol}{expense.amount.toFixed(2)}</TableCell>
                     </TableRow>
                   ))
                 )}

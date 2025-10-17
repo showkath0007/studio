@@ -1,3 +1,6 @@
+
+'use client';
+
 import {
   Card,
   CardContent,
@@ -14,10 +17,13 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
-import { BellRing, Calendar, Wallet } from 'lucide-react';
+import { BellRing, Calendar, Wallet, Banknote } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
+import { useCurrency, type Currency } from '@/components/finance/currency-provider';
 
 export default function SettingsPage() {
+  const { currency, setCurrency } = useCurrency();
+
   return (
     <div className="space-y-6 max-w-2xl">
       <div>
@@ -44,6 +50,38 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
+      <Card>
+        <CardHeader>
+          <CardTitle>Finance</CardTitle>
+          <CardDescription>
+            Manage your financial settings.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-between space-x-2 rounded-lg border p-4">
+            <div className="flex items-center gap-3">
+              <Banknote className="h-5 w-5 text-muted-foreground" />
+              <Label htmlFor="currency-select" className="font-medium">
+                Currency
+              </Label>
+            </div>
+            <Select
+              value={currency}
+              onValueChange={(value) => setCurrency(value as Currency)}
+            >
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Select currency" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="INR">INR (₹)</SelectItem>
+                <SelectItem value="USD">USD ($)</SelectItem>
+                <SelectItem value="EUR">EUR (€)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </CardContent>
+      </Card>
+      
       <Card>
         <CardHeader>
           <CardTitle>Smart Reminders</CardTitle>
