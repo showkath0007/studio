@@ -7,11 +7,11 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { useConfetti } from '@/components/points/confetti-provider';
 import { usePoints } from '@/components/points/points-provider';
-import { useGoals } from '@/components/goals/goals-provider';
+import { useGoals, GoalsProvider } from '@/components/goals/goals-provider';
 import type { Goal } from '@/lib/types';
 import { useState, useCallback } from 'react';
 
-export default function GoalsPage() {
+function GoalsPageContent() {
   const { goals, setGoals } = useGoals();
   const [isAddGoalOpen, setIsAddGoalOpen] = useState(false);
   const { addPoints } = usePoints();
@@ -98,5 +98,13 @@ export default function GoalsPage() {
         </section>
       </div>
     </div>
+  );
+}
+
+export default function GoalsPage() {
+  return (
+    <GoalsProvider>
+      <GoalsPageContent />
+    </GoalsProvider>
   );
 }

@@ -1,10 +1,13 @@
 
+'use client';
+
 import AiAdvisor from '@/components/finance/ai-advisor';
 import ExpenseTracker from '@/components/finance/expense-tracker';
 import FinanceCalculator from '@/components/finance/finance-calculator';
 import Wallet from '@/components/finance/wallet';
+import { FinanceProvider } from '@/components/finance/finance-provider';
 
-export default function FinancePage() {
+function FinancePageContent() {
   return (
     <div className="space-y-8">
       <div>
@@ -27,5 +30,13 @@ export default function FinancePage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function FinancePage() {
+  return (
+    <FinanceProvider>
+      <FinancePageContent />
+    </FinanceProvider>
   );
 }

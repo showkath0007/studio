@@ -7,8 +7,11 @@ import { RankMeter } from '@/components/points/rank-meter';
 import type { Goal } from '@/lib/types';
 import { useGoals } from '@/components/goals/goals-provider';
 import GoalDetailDialog from '@/components/dashboard/goal-detail-dialog';
+import { GoalsProvider } from '@/components/goals/goals-provider';
+import { HobbiesProvider } from '@/components/hobbies/hobbies-provider';
+import { StudyProvider } from '@/components/study/study-provider';
 
-export default function DashboardPage() {
+function DashboardPageContent() {
   const { goals } = useGoals();
   const [selectedGoal, setSelectedGoal] = useState<Goal | null>(null);
 
@@ -37,5 +40,17 @@ export default function DashboardPage() {
         onOpenChange={(isOpen) => !isOpen && setSelectedGoal(null)}
       />
     </>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <GoalsProvider>
+      <HobbiesProvider>
+        <StudyProvider>
+          <DashboardPageContent />
+        </StudyProvider>
+      </HobbiesProvider>
+    </GoalsProvider>
   );
 }

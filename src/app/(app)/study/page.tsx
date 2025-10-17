@@ -3,12 +3,12 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { useStudy } from '@/components/study/study-provider';
+import { useStudy, StudyProvider } from '@/components/study/study-provider';
 import AddStudyTopicDialog from '@/components/study/add-study-topic-dialog';
 import StudyTopicCard from '@/components/study/study-topic-card';
 import type { StudyTopic } from '@/lib/types';
 
-export default function StudyPage() {
+function StudyPageContent() {
   const { studyTopics, addStudyTopic } = useStudy();
   const [isAddTopicOpen, setIsAddTopicOpen] = useState(false);
 
@@ -41,5 +41,13 @@ export default function StudyPage() {
         ))}
       </div>
     </div>
+  );
+}
+
+export default function StudyPage() {
+  return (
+    <StudyProvider>
+      <StudyPageContent />
+    </StudyProvider>
   );
 }

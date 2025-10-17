@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Plus } from 'lucide-react';
 import type { Hobby } from '@/lib/types';
-import { useHobbies } from '@/components/hobbies/hobbies-provider';
+import { useHobbies, HobbiesProvider } from '@/components/hobbies/hobbies-provider';
 import AddHobbyDialog from '@/components/hobbies/add-hobby-dialog';
 import { Badge } from '@/components/ui/badge';
 import AiHobbySuggester from '@/components/hobbies/ai-hobby-suggester';
@@ -92,7 +92,7 @@ function HobbyCard({ hobby }: { hobby: Hobby }) {
   );
 }
 
-export default function HobbiesPage() {
+function HobbiesPageContent() {
   const { hobbies, addHobby } = useHobbies();
   const [isAddHobbyOpen, setIsAddHobbyOpen] = useState(false);
 
@@ -127,5 +127,13 @@ export default function HobbiesPage() {
         ))}
       </div>
     </div>
+  );
+}
+
+export default function HobbiesPage() {
+  return (
+    <HobbiesProvider>
+      <HobbiesPageContent />
+    </HobbiesProvider>
   );
 }
