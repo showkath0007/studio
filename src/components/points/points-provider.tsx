@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
+import { Trophy } from 'lucide-react';
 
 interface PointsContextType {
   points: number;
@@ -37,6 +38,7 @@ export const PointsDisplay = () => {
 
   return (
     <Button variant="outline" className="relative">
+      <Trophy className="h-4 w-4 mr-2 text-amber-500" />
       <span className="font-bold">{points} XP</span>
       <span className="sr-only">Points</span>
     </Button>
