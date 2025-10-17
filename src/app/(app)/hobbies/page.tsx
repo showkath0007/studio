@@ -14,6 +14,8 @@ import { Progress } from '@/components/ui/progress';
 import { Plus } from 'lucide-react';
 import type { Hobby } from '@/lib/types';
 import { useHobbies } from '@/components/hobbies/hobbies-provider';
+import AddHobbyDialog from '@/components/hobbies/add-hobby-dialog';
+import { Badge } from '@/components/ui/badge';
 
 function HobbyCard({ hobby }: { hobby: Hobby }) {
   const { updateHobbyLog } = useHobbies();
@@ -39,12 +41,17 @@ function HobbyCard({ hobby }: { hobby: Hobby }) {
   return (
     <Card>
       <CardHeader>
-        <div className="flex items-center gap-3">
-          <hobby.icon className="h-8 w-8 text-primary" />
-          <div>
-            <CardTitle className="font-headline">{hobby.name}</CardTitle>
-            <CardDescription>{hobby.description}</CardDescription>
+        <div className="flex items-start justify-between">
+          <div className="flex items-center gap-3">
+            <hobby.icon className="h-8 w-8 text-primary" />
+            <div>
+              <CardTitle className="font-headline">{hobby.name}</CardTitle>
+              <CardDescription>{hobby.description}</CardDescription>
+            </div>
           </div>
+          <Badge variant="secondary" className="w-fit">
+            {hobby.category}
+          </Badge>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -79,26 +86,36 @@ function HobbyCard({ hobby }: { hobby: Hobby }) {
             <Plus className="h-4 w-4" />
           </Button>
         </form>
-        <div>
-          <h4 className="font-semibold text-sm">Recommendation</h4>
-          <p className="text-sm text-muted-foreground">
-            Try dedicating 15 minutes every morning to this hobby for consistent progress.
-          </p>
-        </div>
       </CardContent>
     </Card>
   );
 }
 
 export default function HobbiesPage() {
-  const { hobbies } = useHobbies();
+  const { hobbies, addHobby } = useHobbies();
+  const [isAddHobbyOpen, setIsAddHobbyOpen] = useState(false);
+
+  const handleAddHobby = (newHobby: Omit<Hobby, 'icon' | 'id' | 'log'>) => {
+    addHobby(newHobby);
+    setIsAddHobbyOpen(false);
+  };
+
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold font-headline tracking-tight">Hobby Hub</h1>
-        <p className="text-muted-foreground">
-          Track your passions and make time for what you love.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold font-headline tracking-tight">Hobby Hub</h1>
+          <p className="text-muted-foreground">
+            Track your passions and make time for what you love.
+          </p>
+        </div>
+        <AddHobbyDialog
+          open={isAddHobbyOpen}
+          onOpenChange={setIsAddHobbyOpen}
+          onAddHobby={handleAddHobby}
+        >
+          <Button>Add Hobby</Button>
+        </AddHobbyDialog>
       </div>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {hobbies.map((hobby) => (

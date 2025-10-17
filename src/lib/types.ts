@@ -18,6 +18,7 @@ export type Hobby = {
   name: string;
   icon: React.ElementType;
   description: string;
+  category: string;
   log: number[];
   weeklyGoal: number;
 };
