@@ -48,10 +48,6 @@ export function RankMeter() {
         </div>
       </CardHeader>
       <CardContent className="space-y-2 p-4 pt-0">
-        <div className="flex items-baseline justify-between">
-          <p className="text-xl font-bold text-primary">{currentRank.name}</p>
-          <p className="text-sm text-muted-foreground">{points} XP</p>
-        </div>
         <div>
           <Progress value={progressToNextRank} className="h-2" />
           {nextRank && (
@@ -59,6 +55,10 @@ export function RankMeter() {
               {xpForNext} XP to {nextRank.name}
             </p>
           )}
+        </div>
+        <div className="flex items-baseline justify-between">
+          <p className="text-xl font-bold text-primary">{currentRank.name}</p>
+          <p className="text-sm text-muted-foreground">{points} XP</p>
         </div>
       </CardContent>
     </Card>
