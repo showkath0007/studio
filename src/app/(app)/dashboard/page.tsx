@@ -1,9 +1,7 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import GoalCard from '@/components/dashboard/goal-card';
 import type { Goal } from '@/lib/types';
-import { Leaf } from 'lucide-react';
+import OverallProgress from '@/components/dashboard/overall-progress';
 
-// Mock data
 const mockGoals: Goal[] = [
   {
     id: 'g1',
@@ -13,7 +11,11 @@ const mockGoals: Goal[] = [
     tasks: [
       { id: 't1', text: 'Part 1: The Cognitive Revolution', completed: true },
       { id: 't2', text: 'Part 2: The Agricultural Revolution', completed: true },
-      { id: 't3', text: 'Part 3: The Unification of Humankind', completed: false },
+      {
+        id: 't3',
+        text: 'Part 3: The Unification of Humankind',
+        completed: false,
+      },
       { id: 't4', text: 'Part 4: The Scientific Revolution', completed: false },
     ],
   },
@@ -60,7 +62,7 @@ export default function DashboardPage() {
   const longTermGoals = mockGoals.filter((g) => g.type === 'long-term');
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div>
         <h1 className="text-3xl font-bold font-headline tracking-tight">
           Your Forest of Goals
@@ -70,26 +72,33 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <Tabs defaultValue="long-term" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:w-[400px]">
-          <TabsTrigger value="long-term">Long-term Goals</TabsTrigger>
-          <TabsTrigger value="daily">Daily Tasks</TabsTrigger>
-        </TabsList>
-        <TabsContent value="long-term">
-          <div className="grid gap-4 pt-4 md:grid-cols-2 lg:grid-cols-3">
+      <OverallProgress goals={mockGoals} />
+
+      <div className="space-y-6">
+        <h2 className="text-2xl font-bold font-headline">Long-term Goals</h2>
+        {longTermGoals.length > 0 ? (
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {longTermGoals.map((goal) => (
               <GoalCard key={goal.id} goal={goal} />
             ))}
           </div>
-        </TabsContent>
-        <TabsContent value="daily">
-          <div className="grid gap-4 pt-4 md:grid-cols-2 lg:grid-cols-3">
+        ) : (
+          <p className="text-muted-foreground">No long-term goals yet.</p>
+        )}
+      </div>
+
+      <div className="space-y-6">
+        <h2 className="text-2xl font-bold font-headline">Daily Goals</h2>
+        {dailyGoals.length > 0 ? (
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {dailyGoals.map((goal) => (
               <GoalCard key={goal.id} goal={goal} />
             ))}
           </div>
-        </TabsContent>
-      </Tabs>
+        ) : (
+          <p className="text-muted-foreground">No daily goals yet.</p>
+        )}
+      </div>
     </div>
   );
 }
