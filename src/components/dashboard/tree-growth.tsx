@@ -20,44 +20,53 @@ const SeedIcon = (props: SVGProps<SVGSVGElement>) => (
 );
 
 export default function TreeGrowth({ progress }: { progress: number }) {
-  const stage = (() => {
-    if (progress === 0) return 'seed';
-    if (progress < 30) return 'sprout';
-    if (progress < 75) return 'leaf';
-    return 'tree';
-  })();
+  const trunkHeight = Math.min(100, progress * 2);
+  const leavesScale = progress / 100;
+  const branch1Rotation = -30 + progress * 0.1;
+  const branch2Rotation = 30 - progress * 0.1;
+  const branch3Rotation = -15 + progress * 0.15;
 
-  const commonClass = 'absolute transition-all duration-1000 ease-in-out';
-  const activeClass = 'opacity-100 scale-100 rotate-0 animate-pulse';
-  const inactiveClass = 'opacity-0 scale-50 -rotate-12';
+  if (progress === 0) {
+    return (
+      <div className="relative flex h-10 w-10 items-center justify-center transition-transform duration-500 hover:scale-110">
+        <SeedIcon className="h-8 w-8 text-muted-foreground/50 animate-pulse" />
+      </div>
+    );
+  }
 
   return (
-    <div className="relative flex h-10 w-10 items-center justify-center transition-transform duration-500 hover:scale-110">
-      <SeedIcon
-        className={`${commonClass} text-muted-foreground/50 ${
-          stage === 'seed' ? activeClass : inactiveClass
-        }`}
-        aria-label="Seed"
+    <div
+      className="relative flex h-10 w-10 items-end justify-center transition-transform duration-500 hover:scale-110"
+      aria-label={`A tree that is ${progress}% grown.`}
+    >
+      {/* Trunk */}
+      <div
+        className="absolute bottom-0 w-1.5 rounded-t-full bg-primary/70 transition-all duration-500 ease-out"
+        style={{ height: `${trunkHeight}%` }}
       />
-      <Sprout
-        className={`${commonClass} text-muted-foreground ${
-          stage === 'sprout' ? activeClass : inactiveClass
-        }`}
-        aria-label="Sprout"
-      />
-      <Leaf
-        className={`${commonClass} text-primary/70 ${
-          stage === 'leaf' ? activeClass : inactiveClass
-        }`}
-        aria-label="Small Tree"
-      />
-      <TreePine
-        className={`${commonClass} text-primary ${
-          stage === 'tree' ? activeClass : inactiveClass
-        }`}
-        aria-label="Full Grown Tree"
-      />
-      <style jsx>{`
+
+      {/* Leaves/Canopy */}
+      {progress > 10 && (
+        <div
+          className="absolute top-0 h-8 w-8 rounded-full bg-primary/50 transition-all duration-500 ease-out"
+          style={{
+            transform: `scale(${leavesScale}) translateY(-${trunkHeight * 0.4}px)`,
+            opacity: leavesScale,
+          }}
+        />
+      )}
+      
+      {/* Branches */}
+      {progress > 20 && (
+         <div className="absolute bottom-0 w-full h-full" style={{transform: `scale(${leavesScale})`}}>
+            <div className="absolute bottom-1/4 left-1/2 w-0.5 h-1/4 bg-primary/60 origin-bottom" style={{transform: `translateX(-50%) rotate(${branch1Rotation}deg)`}}/>
+            <div className="absolute bottom-1/3 left-1/2 w-0.5 h-1/3 bg-primary/60 origin-bottom" style={{transform: `translateX(-50%) rotate(${branch2Rotation}deg)`}}/>
+             {progress > 50 && (
+                 <div className="absolute bottom-1/2 left-1/2 w-0.5 h-1/4 bg-primary/60 origin-bottom" style={{transform: `translateX(-50%) rotate(${branch3Rotation}deg)`}}/>
+             )}
+         </div>
+      )}
+       <style jsx>{`
         @keyframes pulse {
           0%, 100% {
             transform: scale(1);
