@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useMemo, useCallback } from 'react';
+import { useMemo, useCallback, useEffect } from 'react';
 import type { Goal } from '@/lib/types';
 import {
   Dialog,
@@ -38,12 +38,36 @@ export default function GoalDetailDialog({
   const { triggerConfetti } = useConfetti();
   const { addPoints } = usePoints();
 
+  const wasCompleted = useMemo(() => {
+    if (!goal) return false;
+    const completedTasks = goal.tasks.filter((t) => t.completed).length;
+    const progress =
+      goal.tasks.length > 0
+        ? Math.round((completedTasks / goal.tasks.length) * 100)
+        : goal.progress || 0;
+    return progress === 100;
+  }, [goal]);
+
   const progress = useMemo(() => {
     if (!goal) return 0;
     if (goal.tasks.length === 0) return goal.progress || 0;
     const completedTasks = goal.tasks.filter((t) => t.completed).length;
     return Math.round((completedTasks / goal.tasks.length) * 100);
   }, [goal]);
+
+  useEffect(() => {
+    if (!goal) return;
+    const isCompleted = progress === 100;
+    if (isCompleted && !wasCompleted) {
+      const points = goal.type === 'long-term' ? 100 : 10;
+      addPoints(points);
+      triggerConfetti();
+      toast({
+        title: '🎉 Goal Completed! 🎉',
+        description: `You've earned ${points} points for completing "${goal.title}". Keep it up!`,
+      });
+    }
+  }, [progress, wasCompleted, goal, addPoints, triggerConfetti, toast]);
 
   const handleTaskToggle = (taskId: string, checked: boolean) => {
     if (!goal) return;
@@ -53,28 +77,15 @@ export default function GoalDetailDialog({
   const handleCompleteGoal = useCallback(() => {
     if (!goal) return;
 
-    setGoals((prevGoals) =>
-      prevGoals.map((g) => {
-        if (g.id === goal.id) {
-          return {
-            ...g,
-            tasks: g.tasks.map((t) => ({ ...t, completed: true })),
-          };
-        }
-        return g;
-      })
-    );
-
-    const points = goal.type === 'long-term' ? 100 : 10;
-    addPoints(points);
-    triggerConfetti();
-    toast({
-      title: '🎉 Goal Completed! 🎉',
-      description: `You've earned ${points} points for completing "${goal.title}". Keep it up!`,
+    // This will mark all tasks as complete, which will trigger the useEffect
+    goal.tasks.forEach(task => {
+      if (!task.completed) {
+        updateTask(goal.id, task.id, true);
+      }
     });
 
     onOpenChange(false); // Close dialog on completion
-  }, [goal, setGoals, addPoints, triggerConfetti, toast, onOpenChange]);
+  }, [goal, updateTask, onOpenChange]);
 
   if (!goal) return null;
 
