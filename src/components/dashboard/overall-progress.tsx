@@ -7,13 +7,14 @@ import { Target } from 'lucide-react';
 import { CircularProgress } from '@/components/ui/circular-progress';
 import TreeGrowth from './tree-growth';
 import { Button } from '../ui/button';
+import { memo } from 'react';
 
 interface OverallProgressProps {
   goals: Goal[];
   onGoalSelect: (goal: Goal) => void;
 }
 
-export default function OverallProgress({ goals, onGoalSelect }: OverallProgressProps) {
+function OverallProgress({ goals, onGoalSelect }: OverallProgressProps) {
   const overallProgress = useMemo(() => {
     if (goals.length === 0) return 0;
     const totalProgress = goals.reduce((sum, goal) => {
@@ -104,3 +105,5 @@ export default function OverallProgress({ goals, onGoalSelect }: OverallProgress
     </Card>
   );
 }
+
+export default memo(OverallProgress);

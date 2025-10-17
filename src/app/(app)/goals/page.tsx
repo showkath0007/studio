@@ -9,7 +9,7 @@ import { useConfetti } from '@/components/points/confetti-provider';
 import { usePoints } from '@/components/points/points-provider';
 import { useGoals } from '@/components/goals/goals-provider';
 import type { Goal } from '@/lib/types';
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 
 export default function GoalsPage() {
   const { goals, setGoals } = useGoals();
@@ -18,7 +18,7 @@ export default function GoalsPage() {
   const { toast } = useToast();
   const { triggerConfetti } = useConfetti();
 
-  const handleGoalComplete = (goal: Goal) => {
+  const handleGoalComplete = useCallback((goal: Goal) => {
     const points = goal.type === 'long-term' ? 100 : 10;
     addPoints(points);
     triggerConfetti();
@@ -26,7 +26,7 @@ export default function GoalsPage() {
       title: '🎉 Goal Completed! 🎉',
       description: `You've earned ${points} points for completing "${goal.title}". Keep it up!`,
     });
-  };
+  }, [addPoints, triggerConfetti, toast]);
 
   const handleAddGoal = (newGoal: Goal) => {
     setGoals((prevGoals) => [newGoal, ...prevGoals]);
@@ -56,7 +56,7 @@ export default function GoalsPage() {
         </AddGoalDialog>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 items-start md:gap-8 lg:grid-cols-2">
+      <div className="grid grid-cols-2 gap-4 items-start md:gap-8">
         {/* Long-term Goals Section */}
         <section className="space-y-6">
           <h2 className="text-2xl font-bold font-headline">Long-term Goals</h2>

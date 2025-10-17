@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Alegreya } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
@@ -7,6 +8,18 @@ export const metadata: Metadata = {
   description: 'Visualize your goals and cultivate your future.',
 };
 
+const alegreya = Alegreya({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-body',
+});
+
+const alegreyaHeadline = Alegreya({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-headline',
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -14,19 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="font-body antialiased">
+      <body
+        className={`${alegreya.variable} ${alegreyaHeadline.variable} font-body antialiased`}
+      >
         {children}
         <Toaster />
       </body>

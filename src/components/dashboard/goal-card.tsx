@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback, memo } from 'react';
 import type { Goal, Task } from '@/lib/types';
 import { useGoals } from '@/components/goals/goals-provider';
 import {
@@ -23,7 +23,7 @@ import TreeGrowth from './tree-growth';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { showNotification } from '@/lib/notifications';
-import { format, formatDistanceToNow, isToday, isPast } from 'date-fns';
+import { formatDistanceToNow, isToday, isPast } from 'date-fns';
 import { CalendarIcon, ClockIcon } from 'lucide-react';
 
 interface GoalCardProps {
@@ -69,7 +69,7 @@ const TaskItem = ({ task, onTaskToggle }: { task: Task, onTaskToggle: (taskId: s
 };
 
 
-export default function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
+function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
   const { updateTask } = useGoals();
   const [wasCompleted, setWasCompleted] = useState(goal.progress === 100);
   const { toast } = useToast();
@@ -84,7 +84,7 @@ export default function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
   }, [goal]);
 
 
-  const handleTaskToggle = (taskId: string, checked: boolean) => {
+  const handleTaskToggle = useCallback((taskId: string, checked: boolean) => {
     updateTask(goal.id, taskId, checked);
     if (checked) {
       const title = 'Great job!';
@@ -103,7 +103,7 @@ export default function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
       });
       showNotification(title, description);
     }
-  };
+  }, [goal.id, updateTask, toast]);
 
   useEffect(() => {
     const isCompleted = progress === 100;
@@ -167,3 +167,5 @@ export default function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
     </Card>
   );
 }
+
+export default memo(GoalCard);

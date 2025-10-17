@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import OverallProgress from '@/components/dashboard/overall-progress';
 import { RankMeter } from '@/components/points/rank-meter';
 import type { Goal } from '@/lib/types';
@@ -11,6 +11,10 @@ import GoalDetailDialog from '@/components/dashboard/goal-detail-dialog';
 export default function DashboardPage() {
   const { goals } = useGoals();
   const [selectedGoal, setSelectedGoal] = useState<Goal | null>(null);
+
+  const handleSelectGoal = useCallback((goal: Goal) => {
+    setSelectedGoal(goal);
+  }, []);
 
   return (
     <>
@@ -24,7 +28,7 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        <OverallProgress goals={goals} onGoalSelect={setSelectedGoal} />
+        <OverallProgress goals={goals} onGoalSelect={handleSelectGoal} />
         <RankMeter />
       </div>
       <GoalDetailDialog

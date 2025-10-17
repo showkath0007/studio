@@ -1,6 +1,6 @@
 
 'use client';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, memo } from 'react';
 import {
   Card,
   CardContent,
@@ -24,15 +24,15 @@ function formatTime(seconds: number) {
   return `${h}:${m}:${s}`;
 }
 
-export default function StudyTopicCard({ topic }: { topic: StudyTopic }) {
+function StudyTopicCard({ topic }: { topic: StudyTopic }) {
   const { updateStudyLog } = useStudy();
   const { toast } = useToast();
 
   const [elapsedTime, setElapsedTime] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
 
-  const totalMinutesStudied = topic.log.reduce((acc, time) => acc + time, 0);
-  const progress = Math.min(100, (totalMinutesStudied / (topic.weeklyGoal * 60)) * 100);
+  const totalMinutesStudied = useMemo(() => topic.log.reduce((acc, time) => acc + time, 0), [topic.log]);
+  const progress = useMemo(() => Math.min(100, (totalMinutesStudied / (topic.weeklyGoal * 60)) * 100), [totalMinutesStudied, topic.weeklyGoal]);
 
   useEffect(() => {
     let interval: NodeJS.Timeout | null = null;
@@ -46,11 +46,11 @@ export default function StudyTopicCard({ topic }: { topic: StudyTopic }) {
     };
   }, [isRunning]);
 
-  const handleStartPause = () => {
-    setIsRunning(!isRunning);
-  };
+  const handleStartPause = useCallback(() => {
+    setIsRunning(prev => !prev);
+  }, []);
 
-  const handleStopAndLog = () => {
+  const handleStopAndLog = useCallback(() => {
     if (elapsedTime > 0) {
       const minutesToLog = Math.floor(elapsedTime / 60);
       if (minutesToLog > 0) {
@@ -63,7 +63,7 @@ export default function StudyTopicCard({ topic }: { topic: StudyTopic }) {
     }
     setIsRunning(false);
     setElapsedTime(0);
-  };
+  }, [elapsedTime, topic.id, topic.name, toast, updateStudyLog]);
 
   return (
     <Card>
@@ -109,3 +109,5 @@ export default function StudyTopicCard({ topic }: { topic: StudyTopic }) {
     </Card>
   );
 }
+
+export default memo(StudyTopicCard);
