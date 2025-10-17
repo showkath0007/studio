@@ -40,40 +40,64 @@ export const useConfetti = () => {
   return context;
 };
 
+const celebrationEmojis = ['🎉', '🎊', '🎈', '🥳', '🏆', '⭐'];
+
 const Confetti = ({ onComplete }: { onComplete: () => void }) => {
   useEffect(() => {
-    const timer = setTimeout(onComplete, 5000); // Confetti lasts 5 seconds
+    const timer = setTimeout(onComplete, 5000); // Animation lasts 5 seconds
     return () => clearTimeout(timer);
   }, [onComplete]);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[100]">
-      {Array.from({ length: 150 }).map((_, i) => (
-        <div
-          key={i}
-          className="absolute h-3 w-3 animate-fall rounded-full"
-          style={{
-            left: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 5}s`,
-            animationDuration: `${2 + Math.random() * 3}s`,
-            backgroundColor: `hsl(${Math.random() * 360}, 70%, 60%)`,
-          }}
-        />
-      ))}
-       <style jsx>{`
+    <div className="pointer-events-none fixed inset-0 z-[100] overflow-hidden">
+      {Array.from({ length: 50 }).map((_, i) => {
+        const type = Math.random() > 0.4 ? 'emoji' : 'ribbon';
+        const style = {
+          left: `${Math.random() * 100}%`,
+          animationDelay: `${Math.random() * 4}s`,
+          animationDuration: `${2.5 + Math.random() * 2.5}s`,
+          transform: `rotate(${Math.random() * 360}deg)`,
+        };
+
+        if (type === 'emoji') {
+          return (
+            <div
+              key={i}
+              className="absolute animate-fall text-2xl"
+              style={style}
+            >
+              {celebrationEmojis[Math.floor(Math.random() * celebrationEmojis.length)]}
+            </div>
+          );
+        } else {
+          return (
+            <div
+              key={i}
+              className="absolute h-4 w-2 animate-fall"
+              style={{
+                ...style,
+                backgroundColor: `hsl(${Math.random() * 360}, 90%, 65%)`,
+              }}
+            />
+          );
+        }
+      })}
+      <style jsx>{`
         @keyframes fall {
           0% {
-            transform: translateY(-10vh) rotate(0deg);
+            transform: translateY(-20vh) rotate(0deg);
             opacity: 1;
           }
           100% {
-            transform: translateY(110vh) rotate(720deg);
+            transform: translateY(120vh) rotate(720deg);
             opacity: 0;
           }
         }
         .animate-fall {
           animation-name: fall;
           animation-timing-function: linear;
+          animation-iteration-count: 1;
+          animation-fill-mode: forwards;
         }
       `}</style>
     </div>
