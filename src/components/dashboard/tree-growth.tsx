@@ -28,7 +28,7 @@ export default function TreeGrowth({ progress }: { progress: number }) {
   })();
 
   const commonClass = 'absolute transition-all duration-1000 ease-in-out';
-  const activeClass = 'opacity-100 scale-100 rotate-0';
+  const activeClass = 'opacity-100 scale-100 rotate-0 animate-pulse';
   const inactiveClass = 'opacity-0 scale-50 -rotate-12';
 
   return (
@@ -57,6 +57,19 @@ export default function TreeGrowth({ progress }: { progress: number }) {
         }`}
         aria-label="Full Grown Tree"
       />
+      <style jsx>{`
+        @keyframes pulse {
+          0%, 100% {
+            transform: scale(1);
+          }
+          50% {
+            transform: scale(1.1);
+          }
+        }
+        .animate-pulse {
+          animation: pulse 2.5s infinite ease-in-out;
+        }
+      `}</style>
     </div>
   );
 }
