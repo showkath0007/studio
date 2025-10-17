@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Button } from '@/components/ui/button';
+import AddGoalDialog from '@/components/goals/add-goal-dialog';
 import GoalCard from '@/components/dashboard/goal-card';
 import type { Goal } from '@/lib/types';
 import {
@@ -154,11 +154,16 @@ const GoalCategorySection = ({
 };
 
 export default function GoalsPage() {
+  const [goals, setGoals] = useState<Goal[]>(mockGoals);
   const [longTermFilter, setLongTermFilter] = useState('All');
   const [dailyFilter, setDailyFilter] = useState('All');
 
-  const longTermGoals = mockGoals.filter((g) => g.type === 'long-term');
-  const dailyGoals = mockGoals.filter((g) => g.type === 'daily');
+  const handleAddGoal = (newGoal: Goal) => {
+    setGoals((prevGoals) => [newGoal, ...prevGoals]);
+  };
+
+  const longTermGoals = goals.filter((g) => g.type === 'long-term');
+  const dailyGoals = goals.filter((g) => g.type === 'daily');
 
   const filteredLongTermGoals =
     longTermFilter === 'All'
@@ -204,8 +209,8 @@ export default function GoalsPage() {
           Nurture your ambitions and watch them grow.
         </p>
       </div>
-      <div className='flex justify-end'>
-          <Button>Add Goal</Button>
+      <div className="flex justify-end">
+        <AddGoalDialog onAddGoal={handleAddGoal} />
       </div>
 
       <div className="space-y-8">
@@ -282,4 +287,3 @@ export default function GoalsPage() {
     </div>
   );
 }
-
