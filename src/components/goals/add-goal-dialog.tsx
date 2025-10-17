@@ -71,7 +71,7 @@ const goalSchema = z.object({
   tasks: z.array(z.object({ 
     text: z.string().min(1, 'Task cannot be empty.'),
     dueDate: z.date().optional(),
-  })),
+  })).optional(),
 });
 
 type GoalFormValues = z.infer<typeof goalSchema>;
@@ -95,7 +95,7 @@ export default function AddGoalDialog({
       title: '',
       type: 'long-term',
       category: '',
-      tasks: [{ text: '' }],
+      tasks: [],
     },
   });
 
@@ -117,7 +117,7 @@ export default function AddGoalDialog({
       id: `g${Date.now()}`,
       progress: 0,
       ...values,
-      tasks: values.tasks.map((task, index) => ({
+      tasks: (values.tasks || []).map((task, index) => ({
         id: `t${Date.now()}${index}`,
         text: task.text,
         completed: false,
@@ -285,7 +285,7 @@ export default function AddGoalDialog({
             />
 
             <div>
-              <FormLabel>Tasks / Milestones</FormLabel>
+              <FormLabel>Tasks / Milestones (Optional)</FormLabel>
               <div className="space-y-2 pt-2">
                 {fields.map((field, index) => (
                   <div key={field.id} className="flex items-start gap-2">
@@ -334,16 +334,14 @@ export default function AddGoalDialog({
                         </FormItem>
                       )}
                     />
-                    {fields.length > 1 && (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => remove(index)}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    )}
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => remove(index)}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
                   </div>
                 ))}
                 <Button
@@ -367,3 +365,5 @@ export default function AddGoalDialog({
     </Dialog>
   );
 }
+
+    
