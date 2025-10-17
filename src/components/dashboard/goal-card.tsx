@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import type { Goal } from '@/lib/types';
+import type { Goal, Task } from '@/lib/types';
 import { useGoals } from '@/components/goals/goals-provider';
 import {
   Card,
@@ -23,11 +23,51 @@ import TreeGrowth from './tree-growth';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { showNotification } from '@/lib/notifications';
+import { formatDistanceToNow, isToday, isPast } from 'date-fns';
+import { CalendarIcon } from 'lucide-react';
 
 interface GoalCardProps {
   goal: Goal;
   onGoalComplete: (goal: Goal) => void;
 }
+
+const TaskItem = ({ task, onTaskToggle }: { task: Task, onTaskToggle: (taskId: string, checked: boolean) => void }) => {
+  const dueDateText = useMemo(() => {
+    if (!task.dueDate) return '';
+    const date = new Date(task.dueDate);
+    if (isToday(date)) return 'Due today';
+    if (isPast(date)) return 'Overdue';
+    return `Due in ${formatDistanceToNow(date)}`;
+  }, [task.dueDate]);
+
+  return (
+    <div className="flex items-center space-x-3">
+      <Checkbox
+        id={task.id}
+        checked={task.completed}
+        onCheckedChange={(checked) => onTaskToggle(task.id, !!checked)}
+      />
+      <Label
+        htmlFor={task.id}
+        className={`flex-1 cursor-pointer transition-colors ${
+          task.completed ? 'text-muted-foreground line-through' : ''
+        }`}
+      >
+        {task.text}
+      </Label>
+      {task.dueDate && !task.completed && (
+        <Badge
+          variant={isPast(new Date(task.dueDate)) ? 'destructive' : 'secondary'}
+          className="flex items-center gap-1"
+        >
+          <CalendarIcon className="h-3 w-3" />
+          {dueDateText}
+        </Badge>
+      )}
+    </div>
+  );
+};
+
 
 export default function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
   const { updateTask } = useGoals();
@@ -108,26 +148,7 @@ export default function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
               <AccordionContent>
                 <div className="space-y-3">
                   {goal.tasks.map((task) => (
-                    <div
-                      key={task.id}
-                      className="flex items-center space-x-3"
-                    >
-                      <Checkbox
-                        id={task.id}
-                        checked={task.completed}
-                        onCheckedChange={(checked) => handleTaskToggle(task.id, !!checked)}
-                      />
-                      <Label
-                        htmlFor={task.id}
-                        className={`flex-1 cursor-pointer transition-colors ${
-                          task.completed
-                            ? 'text-muted-foreground line-through'
-                            : ''
-                        }`}
-                      >
-                        {task.text}
-                      </Label>
-                    </div>
+                    <TaskItem key={task.id} task={task} onTaskToggle={handleTaskToggle} />
                   ))}
                 </div>
               </AccordionContent>

@@ -2,7 +2,9 @@
 'use client';
 
 import type { Goal, Task } from '@/lib/types';
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+import { isToday, isPast } from 'date-fns';
+import { showNotification } from '@/lib/notifications';
 
 const mockGoals: Goal[] = [
   {
@@ -11,13 +13,15 @@ const mockGoals: Goal[] = [
     type: 'long-term',
     category: 'Personal Development',
     progress: 50,
+    dueDate: new Date(new Date().setDate(new Date().getDate() + 30)),
     tasks: [
       { id: 't1', text: 'Part 1: The Cognitive Revolution', completed: true },
-      { id: 't2', text: 'Part 2: The Agricultural Revolution', completed: true },
+      { id: 't2', text: 'Part 2: The Agricultural Revolution', completed: true, dueDate: new Date() },
       {
         id: 't3',
         text: 'Part 3: The Unification of Humankind',
         completed: false,
+        dueDate: new Date(new Date().setDate(new Date().getDate() + 7)),
       },
       { id: 't4', text: 'Part 4: The Scientific Revolution', completed: false },
     ],
@@ -44,7 +48,7 @@ const mockGoals: Goal[] = [
     progress: 33,
     tasks: [
       { id: 't5', text: 'Master C, G, D chords', completed: true },
-      { id: 't6', text: 'Practice strumming patterns', completed: false },
+      { id: 't6', text: 'Practice strumming patterns', completed: false, dueDate: new Date(new Date().setDate(new Date().getDate() - 2)) },
       { id: 't7', text: 'Learn a simple song', completed: false },
     ],
   },
@@ -85,6 +89,23 @@ const GoalsContext = createContext<GoalsContextType | undefined>(undefined);
 
 export const GoalsProvider = ({ children }: { children: ReactNode }) => {
   const [goals, setGoals] = useState<Goal[]>(mockGoals);
+
+  useEffect(() => {
+    // Check for due tasks on initial load
+    goals.forEach(goal => {
+      goal.tasks.forEach(task => {
+        if (task.dueDate && !task.completed) {
+          const dueDate = new Date(task.dueDate);
+          if (isToday(dueDate)) {
+            showNotification('Task Due Today!', `Your task "${task.text}" is due today.`);
+          } else if (isPast(dueDate)) {
+            showNotification('Task Overdue!', `Your task "${task.text}" is overdue.`);
+          }
+        }
+      });
+    });
+  }, [goals]);
+
 
   const updateTask = (goalId: string, taskId: string, completed: boolean) => {
     setGoals(prevGoals =>

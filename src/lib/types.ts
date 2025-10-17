@@ -3,6 +3,7 @@ export type Task = {
   id: string;
   text: string;
   completed: boolean;
+  dueDate?: Date;
 };
 
 export type Goal = {
@@ -12,6 +13,7 @@ export type Goal = {
   category: string;
   progress: number;
   tasks: Task[];
+  dueDate?: Date;
 };
 
 export type Hobby = {

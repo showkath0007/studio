@@ -32,8 +32,12 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { PlusCircle, Trash2 } from 'lucide-react';
+import { PlusCircle, Trash2, CalendarIcon } from 'lucide-react';
 import type { Goal } from '@/lib/types';
+import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover';
+import { Calendar } from '../ui/calendar';
+import { format } from 'date-fns';
+import { cn } from '@/lib/utils';
 
 const longTermCategories = [
   'Career & Education',
@@ -61,7 +65,11 @@ const goalSchema = z.object({
   title: z.string().min(3, 'Goal title must be at least 3 characters long.'),
   type: z.enum(['long-term', 'daily']),
   category: z.string().min(1, 'Please select a category.'),
-  tasks: z.array(z.object({ text: z.string().min(1, 'Task cannot be empty.') })),
+  dueDate: z.date().optional(),
+  tasks: z.array(z.object({ 
+    text: z.string().min(1, 'Task cannot be empty.'),
+    dueDate: z.date().optional(),
+  })),
 });
 
 type GoalFormValues = z.infer<typeof goalSchema>;
@@ -111,6 +119,7 @@ export default function AddGoalDialog({
         id: `t${Date.now()}${index}`,
         text: task.text,
         completed: false,
+        dueDate: task.dueDate,
       })),
     };
     onAddGoal(newGoal);
@@ -119,7 +128,7 @@ export default function AddGoalDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Create a New Goal</DialogTitle>
           <DialogDescription>
@@ -141,39 +150,80 @@ export default function AddGoalDialog({
                 </FormItem>
               )}
             />
-            <FormField
-              control={form.control}
-              name="type"
-              render={({ field }) => (
-                <FormItem className="space-y-3">
-                  <FormLabel>Goal Type</FormLabel>
-                  <FormControl>
-                    <RadioGroup
-                      onValueChange={(value) => {
-                        field.onChange(value);
-                        form.setValue('category', ''); // Reset category on type change
-                      }}
-                      defaultValue={field.value}
-                      className="flex space-x-4"
-                    >
-                      <FormItem className="flex items-center space-x-2 space-y-0">
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="type"
+                render={({ field }) => (
+                  <FormItem className="space-y-3">
+                    <FormLabel>Goal Type</FormLabel>
+                    <FormControl>
+                      <RadioGroup
+                        onValueChange={(value) => {
+                          field.onChange(value);
+                          form.setValue('category', ''); // Reset category on type change
+                        }}
+                        defaultValue={field.value}
+                        className="flex space-x-4"
+                      >
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="long-term" />
+                          </FormControl>
+                          <FormLabel className="font-normal">Long-term</FormLabel>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                            <RadioGroupItem value="daily" />
+                          </FormControl>
+                          <FormLabel className="font-normal">Daily</FormLabel>
+                        </FormItem>
+                      </RadioGroup>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="dueDate"
+                render={({ field }) => (
+                  <FormItem className="flex flex-col">
+                    <FormLabel>Goal Due Date</FormLabel>
+                    <Popover>
+                      <PopoverTrigger asChild>
                         <FormControl>
-                          <RadioGroupItem value="long-term" />
+                          <Button
+                            variant={'outline'}
+                            className={cn(
+                              'pl-3 text-left font-normal',
+                              !field.value && 'text-muted-foreground'
+                            )}
+                          >
+                            {field.value ? (
+                              format(field.value, 'PPP')
+                            ) : (
+                              <span>Pick a date</span>
+                            )}
+                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                          </Button>
                         </FormControl>
-                        <FormLabel className="font-normal">Long-term</FormLabel>
-                      </FormItem>
-                      <FormItem className="flex items-center space-x-2 space-y-0">
-                        <FormControl>
-                          <RadioGroupItem value="daily" />
-                        </FormControl>
-                        <FormLabel className="font-normal">Daily</FormLabel>
-                      </FormItem>
-                    </RadioGroup>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                          mode="single"
+                          selected={field.value}
+                          onSelect={field.onChange}
+                          disabled={(date) => date < new Date()}
+                          initialFocus
+                        />
+                      </PopoverContent>
+                    </Popover>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
             <FormField
               control={form.control}
               name="category"
@@ -206,31 +256,63 @@ export default function AddGoalDialog({
               <FormLabel>Tasks / Milestones</FormLabel>
               <div className="space-y-2 pt-2">
                 {fields.map((field, index) => (
-                  <FormField
-                    key={field.id}
-                    control={form.control}
-                    name={`tasks.${index}.text`}
-                    render={({ field }) => (
-                      <FormItem>
-                        <div className="flex items-center gap-2">
+                  <div key={field.id} className="flex items-start gap-2">
+                    <FormField
+                      control={form.control}
+                      name={`tasks.${index}.text`}
+                      render={({ field }) => (
+                        <FormItem className="flex-grow">
                           <FormControl>
                             <Input placeholder={`Task ${index + 1}`} {...field} />
                           </FormControl>
-                          {fields.length > 1 && (
-                             <Button
-                             type="button"
-                             variant="ghost"
-                             size="icon"
-                             onClick={() => remove(index)}
-                           >
-                             <Trash2 className="h-4 w-4" />
-                           </Button>
-                          )}
-                        </div>
-                        <FormMessage />
-                      </FormItem>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                     <FormField
+                      control={form.control}
+                      name={`tasks.${index}.dueDate`}
+                      render={({ field }) => (
+                        <FormItem>
+                           <Popover>
+                            <PopoverTrigger asChild>
+                              <FormControl>
+                                <Button
+                                  variant={'outline'}
+                                  size="icon"
+                                  className={cn(
+                                    'w-10',
+                                    !field.value && 'text-muted-foreground'
+                                  )}
+                                >
+                                  <CalendarIcon className="h-4 w-4" />
+                                </Button>
+                              </FormControl>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0" align="end">
+                              <Calendar
+                                mode="single"
+                                selected={field.value}
+                                onSelect={field.onChange}
+                                disabled={(date) => date < new Date()}
+                                initialFocus
+                              />
+                            </PopoverContent>
+                          </Popover>
+                        </FormItem>
+                      )}
+                    />
+                    {fields.length > 1 && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => remove(index)}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
                     )}
-                  />
+                  </div>
                 ))}
                 <Button
                   type="button"

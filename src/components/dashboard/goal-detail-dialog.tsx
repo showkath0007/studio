@@ -2,7 +2,7 @@
 'use client';
 
 import { useMemo, useCallback, useEffect, useState } from 'react';
-import type { Goal } from '@/lib/types';
+import type { Goal, Task } from '@/lib/types';
 import {
   Dialog,
   DialogContent,
@@ -22,12 +22,56 @@ import { useToast } from '@/hooks/use-toast';
 import { useConfetti } from '../points/confetti-provider';
 import { usePoints } from '../points/points-provider';
 import { showNotification } from '@/lib/notifications';
+import { formatDistanceToNow, isToday, isPast } from 'date-fns';
+import { CalendarIcon } from 'lucide-react';
 
 interface GoalDetailDialogProps {
   goal: Goal | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
+
+const TaskDetailItem = ({ task, onTaskToggle }: { task: Task, onTaskToggle: (taskId: string, checked: boolean) => void }) => {
+  const dueDateText = useMemo(() => {
+    if (!task.dueDate) return '';
+    const date = new Date(task.dueDate);
+    if (isToday(date)) return 'Due today';
+    if (isPast(date)) return 'Overdue';
+    return `Due in ${formatDistanceToNow(date)}`;
+  }, [task.dueDate]);
+
+  return (
+    <div className="flex items-center space-x-3">
+      <Checkbox
+        id={`detail-${task.id}`}
+        checked={task.completed}
+        onCheckedChange={(checked) =>
+          onTaskToggle(task.id, !!checked)
+        }
+      />
+      <Label
+        htmlFor={`detail-${task.id}`}
+        className={`flex-1 cursor-pointer transition-colors ${
+          task.completed
+            ? 'text-muted-foreground line-through'
+            : ''
+        }`}
+      >
+        {task.text}
+      </Label>
+      {task.dueDate && !task.completed && (
+        <Badge
+          variant={isPast(new Date(task.dueDate)) ? 'destructive' : 'secondary'}
+          className="flex items-center gap-1 text-xs"
+        >
+          <CalendarIcon className="h-3 w-3" />
+          {dueDateText}
+        </Badge>
+      )}
+    </div>
+  );
+};
+
 
 export default function GoalDetailDialog({
   goal: initialGoal,
@@ -39,7 +83,6 @@ export default function GoalDetailDialog({
   const { triggerConfetti } = useConfetti();
   const { addPoints } = usePoints();
   
-  // Find the latest version of the goal from the context
   const goal = useMemo(
     () => goals.find((g) => g.id === initialGoal?.id),
     [goals, initialGoal]
@@ -142,25 +185,7 @@ export default function GoalDetailDialog({
               <h4 className="font-medium mb-2">Milestones / Tasks</h4>
               <div className="space-y-3 rounded-md border p-4">
                 {goal.tasks.map((task) => (
-                  <div key={task.id} className="flex items-center space-x-3">
-                    <Checkbox
-                      id={`detail-${task.id}`}
-                      checked={task.completed}
-                      onCheckedChange={(checked) =>
-                        handleTaskToggle(task.id, !!checked)
-                      }
-                    />
-                    <Label
-                      htmlFor={`detail-${task.id}`}
-                      className={`flex-1 cursor-pointer transition-colors ${
-                        task.completed
-                          ? 'text-muted-foreground line-through'
-                          : ''
-                      }`}
-                    >
-                      {task.text}
-                    </Label>
-                  </div>
+                  <TaskDetailItem key={task.id} task={task} onTaskToggle={handleTaskToggle} />
                 ))}
               </div>
             </div>
