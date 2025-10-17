@@ -1,3 +1,4 @@
+
 'use client';
 
 import { usePathname } from 'next/navigation';
@@ -24,11 +25,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   const navItems = [
-    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { href: '/goals', label: 'Goals', icon: Target },
-    { href: '/finance', label: 'Finance', icon: Coins },
-    { href: '/hobbies', label: 'Hobbies', icon: Heart },
-    { href: '/settings', label: 'Settings', icon: Settings },
+    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, color: 'text-sky-500' },
+    { href: '/goals', label: 'Goals', icon: Target, color: 'text-red-500' },
+    { href: '/finance', label: 'Finance', icon: Coins, color: 'text-amber-500' },
+    { href: '/hobbies', label: 'Hobbies', icon: Heart, color: 'text-rose-500' },
+    { href: '/settings', label: 'Settings', icon: Settings, color: 'text-slate-500' },
   ];
 
   return (
@@ -58,7 +59,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                       }}
                     >
                       <a href={item.href}>
-                        <item.icon />
+                        <item.icon className={`transition-transform duration-300 group-hover/menu-item:scale-110 ${item.color}`} />
                         <span>{item.label}</span>
                       </a>
                     </SidebarMenuButton>
