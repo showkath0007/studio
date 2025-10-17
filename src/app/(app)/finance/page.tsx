@@ -1,5 +1,7 @@
+
 import AiAdvisor from '@/components/finance/ai-advisor';
 import ExpenseTracker from '@/components/finance/expense-tracker';
+import FinanceCalculator from '@/components/finance/finance-calculator';
 
 export default function FinancePage() {
   return (
@@ -17,7 +19,8 @@ export default function FinancePage() {
         <div className="lg:col-span-3">
           <ExpenseTracker />
         </div>
-        <div className="lg:col-span-2">
+        <div className="space-y-8 lg:col-span-2">
+          <FinanceCalculator />
           <AiAdvisor />
         </div>
       </div>
