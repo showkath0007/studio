@@ -29,27 +29,32 @@ interface GoalDetailDialogProps {
 }
 
 export default function GoalDetailDialog({
-  goal,
+  goal: initialGoal,
   open,
   onOpenChange,
 }: GoalDetailDialogProps) {
-  if (!goal) {
-    return null;
-  }
-
-  const { updateTask } = useGoals();
+  const { goals, updateTask } = useGoals();
   const { toast } = useToast();
   const { triggerConfetti } = useConfetti();
   const { addPoints } = usePoints();
-  const [wasCompleted, setWasCompleted] = useState(goal.progress === 100);
+  
+  // Find the latest version of the goal from the context
+  const goal = useMemo(
+    () => goals.find((g) => g.id === initialGoal?.id),
+    [goals, initialGoal]
+  );
+
+  const [wasCompleted, setWasCompleted] = useState(goal?.progress === 100);
 
   const progress = useMemo(() => {
+    if (!goal) return 0;
     if (goal.tasks.length === 0) return goal.progress || 0;
     const completedTasks = goal.tasks.filter((t) => t.completed).length;
     return Math.round((completedTasks / goal.tasks.length) * 100);
   }, [goal]);
 
   useEffect(() => {
+    if (!goal) return;
     const isCompleted = progress === 100;
     if (isCompleted && !wasCompleted) {
       const points = goal.type === 'long-term' ? 100 : 10;
@@ -64,7 +69,7 @@ export default function GoalDetailDialog({
       setWasCompleted(false);
     }
   }, [progress, wasCompleted, goal, addPoints, triggerConfetti, toast]);
-
+  
   const handleTaskToggle = (taskId: string, checked: boolean) => {
     if (!goal) return;
     updateTask(goal.id, taskId, checked);
@@ -81,6 +86,10 @@ export default function GoalDetailDialog({
 
     onOpenChange(false);
   }, [goal, updateTask, onOpenChange]);
+
+  if (!goal) {
+    return null;
+  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
