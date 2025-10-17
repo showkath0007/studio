@@ -23,6 +23,7 @@ const initialHobbies: Hobby[] = [
 function HobbyCard({ hobby }: { hobby: Hobby }) {
   const [log, setLog] = useState(hobby.log);
   const [minutes, setMinutes] = useState('');
+  const [hours, setHours] = useState('');
 
   const totalMinutes = log.reduce((a, b) => a + b, 0);
   const progress = Math.min(
@@ -32,10 +33,11 @@ function HobbyCard({ hobby }: { hobby: Hobby }) {
 
   const handleLogTime = (e: React.FormEvent) => {
     e.preventDefault();
-    const newMinutes = parseInt(minutes);
+    const newMinutes = (parseInt(hours) || 0) * 60 + (parseInt(minutes) || 0);
     if (newMinutes > 0) {
       setLog([...log, newMinutes]);
       setMinutes('');
+      setHours('');
     }
   };
 
@@ -62,6 +64,14 @@ function HobbyCard({ hobby }: { hobby: Hobby }) {
           <Progress value={progress} />
         </div>
         <form onSubmit={handleLogTime} className="flex gap-2">
+          <Input
+            type="number"
+            placeholder="Hours"
+            value={hours}
+            onChange={(e) => setHours(e.target.value)}
+            className="w-24"
+            aria-label={`Log hours for ${hobby.name}`}
+          />
           <Input
             type="number"
             placeholder="Mins"

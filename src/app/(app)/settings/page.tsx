@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { BellRing, Calendar, Wallet } from 'lucide-react';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 
 export default function SettingsPage() {
   return (
@@ -25,6 +26,23 @@ export default function SettingsPage() {
           Manage your app preferences and notifications.
         </p>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Appearance</CardTitle>
+          <CardDescription>
+            Customize the look and feel of the application.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-between space-x-2 rounded-lg border p-4">
+            <Label htmlFor="theme-toggle" className="font-medium">
+              Toggle Theme
+            </Label>
+            <ThemeToggle />
+          </div>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>
