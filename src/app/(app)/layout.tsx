@@ -131,21 +131,23 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
                       </SidebarFooter>
                     </Sidebar>
                     <SidebarInset>
-                      <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-card/80 px-4 backdrop-blur-sm lg:h-[60px] lg:px-6">
-                        <SidebarTrigger className="md:hidden" />
-                        <div className="w-full flex-1">
-                          {/* Future top bar content can go here */}
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="hidden text-sm font-medium sm:inline-block">Hello, {displayName}!</span>
-                        </div>
-                        <ThemeToggle />
-                        <MoodTracker />
-                        <PointsDisplay />
-                      </header>
-                      <main className="flex-1 p-4 sm:p-6">
-                        <PageTransition>{children}</PageTransition>
-                      </main>
+                      <div className="flex flex-col h-screen">
+                        <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-card/80 px-4 backdrop-blur-sm shrink-0 lg:h-[60px] lg:px-6">
+                          <SidebarTrigger className="md:hidden" />
+                          <div className="w-full flex-1">
+                            {/* Future top bar content can go here */}
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="hidden text-sm font-medium sm:inline-block">Hello, {displayName}!</span>
+                          </div>
+                          <ThemeToggle />
+                          <MoodTracker />
+                          <PointsDisplay />
+                        </header>
+                        <main className="flex-1 overflow-y-auto p-4 sm:p-6">
+                          <PageTransition>{children}</PageTransition>
+                        </main>
+                      </div>
                     </SidebarInset>
                   </SidebarProvider>
                 </StudyProvider>

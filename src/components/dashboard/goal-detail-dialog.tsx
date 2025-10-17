@@ -88,7 +88,7 @@ export default function GoalDetailDialog({
     setGoal(initialGoal);
   }, [initialGoal]);
 
-  const [wasCompleted, setWasCompleted] = useState(goal?.progress === 100);
+  const [wasCompleted, setWasCompleted] = useState(initialGoal?.progress === 100);
 
   const progress = useMemo(() => {
     if (!goal) return 0;
@@ -117,12 +117,19 @@ export default function GoalDetailDialog({
   const handleTaskToggle = (taskId: string, checked: boolean) => {
     if (!goal) return;
     
-    // Update local state first for immediate feedback
-    const updatedTasks = goal.tasks.map(t => t.id === taskId ? { ...t, completed: checked } : t);
-    setGoal({ ...goal, tasks: updatedTasks });
-
-    // Then, update the global state
     updateTask(goal.id, taskId, checked);
+
+    // Update local state to reflect the change immediately
+    const updatedTasks = goal.tasks.map(t => 
+      t.id === taskId ? { ...t, completed: checked } : t
+    );
+    const updatedGoal = { ...goal, tasks: updatedTasks };
+    
+    const completedTasks = updatedTasks.filter(t => t.completed).length;
+    updatedGoal.progress = updatedTasks.length > 0 ? Math.round((completedTasks / updatedTasks.length) * 100) : updatedGoal.progress;
+    
+    setGoal(updatedGoal);
+
     if (checked) {
       const title = 'Great job!';
       const description = 'One step closer to your goal. Keep it up!';

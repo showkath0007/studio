@@ -16,11 +16,7 @@ const hobbyIcons: { [key: string]: React.ElementType } = {
   default: Palette,
 };
 
-const initialHobbies: Hobby[] = [
-  { id: 'h1', name: 'Reading', icon: BookOpen, description: 'Expand your mind, one page at a time.', category: 'Learning', log: [60, 30, 45], weeklyGoal: 5 },
-  { id: 'h2', name: 'Gardening', icon: Sprout, description: 'Cultivate your own green space.', category: 'Creative', log: [45, 60], weeklyGoal: 3 },
-  { id: 'h3', name: 'Playing Guitar', icon: Guitar, description: 'Strum your way to new melodies.', category: 'Creative', log: [20, 20, 30], weeklyGoal: 4 },
-];
+const initialHobbies: Hobby[] = [];
 
 interface HobbiesContextType {
   hobbies: Hobby[];

@@ -7,6 +7,7 @@ import { useGoals } from '@/components/goals/goals-provider';
 import {
   Card,
   CardContent,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -119,7 +120,7 @@ function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
   return (
     <Card className="flex flex-col h-full">
       <CardHeader>
-        <div className="flex items-start justify-between">
+        <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-2">
             <CardTitle className="font-headline text-lg pr-4">
               {goal.title}
@@ -136,12 +137,12 @@ function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
               )}
             </div>
           </div>
-          <div className="transition-transform duration-500 hover:scale-110">
+          <div className="transition-transform duration-500 hover:scale-110 flex-shrink-0">
             <TreeGrowth progress={progress} />
           </div>
         </div>
       </CardHeader>
-      <CardContent className="flex flex-1 flex-col justify-between space-y-4">
+      <CardContent className="flex-1 space-y-4">
         <div>
           <div className="mb-1 flex items-center justify-between">
             <p className="text-sm text-muted-foreground">Progress</p>
@@ -149,9 +150,12 @@ function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
           </div>
           <Progress value={progress} aria-label={`${progress}% complete`} />
         </div>
-        {goal.tasks.length > 0 && (
-          <Accordion type="single" collapsible className="w-full">
-            <AccordionItem value="tasks">
+        
+      </CardContent>
+       {goal.tasks.length > 0 && (
+        <CardFooter className="p-0">
+          <Accordion type="single" collapsible className="w-full px-6 pb-4">
+            <AccordionItem value="tasks" className="border-b-0">
               <AccordionTrigger>Milestones / Tasks</AccordionTrigger>
               <AccordionContent>
                 <div className="space-y-3">
@@ -162,8 +166,8 @@ function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
               </AccordionContent>
             </AccordionItem>
           </Accordion>
-        )}
-      </CardContent>
+        </CardFooter>
+      )}
     </Card>
   );
 }

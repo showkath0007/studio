@@ -1,6 +1,6 @@
 
 'use client';
-import { useState, useEffect, useCallback, memo } from 'react';
+import { useState, useEffect, useCallback, memo, useMemo } from 'react';
 import {
   Card,
   CardContent,
@@ -66,22 +66,22 @@ function StudyTopicCard({ topic }: { topic: StudyTopic }) {
   }, [elapsedTime, topic.id, topic.name, toast, updateStudyLog]);
 
   return (
-    <Card>
+    <Card className="flex flex-col h-full">
       <CardHeader>
-        <div className="flex items-start justify-between">
+        <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <BookOpen className="h-8 w-8 text-primary" />
+            <BookOpen className="h-8 w-8 text-primary flex-shrink-0" />
             <div>
               <CardTitle className="font-headline">{topic.name}</CardTitle>
               <CardDescription>{topic.description}</CardDescription>
             </div>
           </div>
-          <Badge variant="secondary" className="w-fit">
+          <Badge variant="secondary" className="whitespace-nowrap">
             {topic.category}
           </Badge>
         </div>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="flex-1 space-y-4">
         <div>
           <div className="mb-1 flex justify-between text-sm">
             <span className="text-muted-foreground">Weekly Goal</span>

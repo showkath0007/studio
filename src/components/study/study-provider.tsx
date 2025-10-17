@@ -4,10 +4,7 @@
 import type { StudyTopic } from '@/lib/types';
 import { createContext, useContext, useState, ReactNode } from 'react';
 
-const initialStudyTopics: StudyTopic[] = [
-  { id: 's1', name: 'Quantum Physics', description: 'Exploring the weird world of particles.', category: 'Science', log: [60, 45], weeklyGoal: 4 },
-  { id: 's2', name: 'Next.js 14', description: 'Deep dive into App Router and Server Components.', category: 'Programming', log: [90, 120, 30], weeklyGoal: 8 },
-];
+const initialStudyTopics: StudyTopic[] = [];
 
 interface StudyContextType {
   studyTopics: StudyTopic[];
