@@ -51,26 +51,25 @@ const Confetti = ({ onComplete }: { onComplete: () => void }) => {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[100] overflow-hidden">
-      {Array.from({ length: 50 }).map((_, i) => {
+      {Array.from({ length: 100 }).map((_, i) => {
         const type = Math.random() > 0.4 ? 'emoji' : 'ribbon';
-        const fromSide = i % 2 === 0 ? 'left' : 'right';
-
+        
         const style = {
-          left: fromSide === 'left' ? `${Math.random() * 20}%` : `${80 + Math.random() * 20}%`,
-          animationDelay: `${Math.random() * 2}s`,
+          left: `50%`,
+          '--start-y': `${100 + Math.random() * 20}vh`,
+          '--end-y': `${Math.random() * -100}vh`,
+          '--x-amplitude': `${Math.random() * 80 - 40}vw`,
+          '--x-frequency': `${Math.random() * 10 - 5}`,
+          animationDelay: `${Math.random() * 0.5}s`,
           animationDuration: `${2.5 + Math.random() * 2.5}s`,
-          transform: `rotate(${Math.random() * 360}deg)`,
         };
 
         if (type === 'emoji') {
           return (
             <div
               key={i}
-              className="absolute animate-rise text-2xl"
-              style={{
-                ...style,
-                '--translateX': fromSide === 'left' ? `${Math.random() * 20 - 10}vw` : `${Math.random() * -20 + 10}vw`
-              }}
+              className="absolute animate-burst text-2xl"
+              style={style}
             >
               {celebrationEmojis[Math.floor(Math.random() * celebrationEmojis.length)]}
             </div>
@@ -79,30 +78,33 @@ const Confetti = ({ onComplete }: { onComplete: () => void }) => {
           return (
             <div
               key={i}
-              className="absolute h-4 w-2 animate-rise"
+              className="absolute h-4 w-2 animate-burst"
               style={{
                 ...style,
-                '--translateX': fromSide === 'left' ? `${Math.random() * 20 - 10}vw` : `${Math.random() * -20 + 10}vw`,
                 backgroundColor: `hsl(${Math.random() * 360}, 90%, 65%)`,
+                transform: `rotate(${Math.random() * 360}deg)`,
               }}
             />
           );
         }
       })}
       <style jsx>{`
-        @keyframes rise {
-          0% {
-            transform: translateY(110vh) translateX(0) rotate(0deg);
+        @keyframes burst {
+          from {
+            transform: translateY(var(--start-y)) translateX(-50%) rotate(0);
             opacity: 1;
           }
-          100% {
-            transform: translateY(-10vh) translateX(var(--translateX)) rotate(720deg);
+          to {
+            transform: 
+              translateY(var(--end-y)) 
+              translateX(calc(-50% + ${'sin(var(--x-frequency) * 3.141592 * var(--end-y)/-100vh) * var(--x-amplitude)'})) 
+              rotate(720deg);
             opacity: 0;
           }
         }
-        .animate-rise {
-          animation-name: rise;
-          animation-timing-function: ease-out;
+        .animate-burst {
+          animation-name: burst;
+          animation-timing-function: cubic-bezier(0.1, 0.8, 0.2, 1);
           animation-iteration-count: 1;
           animation-fill-mode: forwards;
         }
