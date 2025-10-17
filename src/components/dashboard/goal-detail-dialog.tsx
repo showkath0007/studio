@@ -45,9 +45,8 @@ export default function GoalDetailDialog({
     return Math.round((completedTasks / goal.tasks.length) * 100);
   }, [goal]);
 
-  if (!goal) return null;
-
   const handleTaskToggle = (taskId: string, checked: boolean) => {
+    if (!goal) return;
     updateTask(goal.id, taskId, checked);
   };
 
@@ -76,6 +75,8 @@ export default function GoalDetailDialog({
 
     onOpenChange(false); // Close dialog on completion
   }, [goal, setGoals, addPoints, triggerConfetti, toast, onOpenChange]);
+
+  if (!goal) return null;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
