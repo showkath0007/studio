@@ -14,9 +14,9 @@ export const Icons = {
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" />
-      <path d="M12 16a6 6 0 0 0-6-6h.01" />
-      <path d="M15 9.5A2.5 2.5 0 0 0 12.5 7H12v2.5A2.5 2.5 0 0 0 14.5 12H15" />
+      <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+      <path d="M2 17l10 5 10-5"></path>
+      <path d="M2 12l10 5 10-5"></path>
     </svg>
   ),
 };
