@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Sprout, TreePine, Leaf } from 'lucide-react';
@@ -19,44 +20,43 @@ const SeedIcon = (props: SVGProps<SVGSVGElement>) => (
 );
 
 export default function TreeGrowth({ progress }: { progress: number }) {
-  const getTreeStage = () => {
-    const commonClass =
-      'w-10 h-10 transition-all duration-500 ease-in-out';
-    if (progress === 0) {
-      return (
-        <SeedIcon
-          className={`${commonClass} text-muted-foreground/50`}
-          aria-label="Seed"
-        />
-      );
-    }
-    if (progress < 30) {
-      return (
-        <Sprout
-          className={`${commonClass} text-muted-foreground`}
-          aria-label="Sprout"
-        />
-      );
-    }
-    if (progress < 75) {
-      return (
-        <Leaf
-          className={`${commonClass} text-primary/70`}
-          aria-label="Small Tree"
-        />
-      );
-    }
-    return (
-      <TreePine
-        className={`${commonClass} text-primary`}
-        aria-label="Full Grown Tree"
-      />
-    );
-  };
+  const stage = (() => {
+    if (progress === 0) return 'seed';
+    if (progress < 30) return 'sprout';
+    if (progress < 75) return 'leaf';
+    return 'tree';
+  })();
+
+  const commonClass = 'absolute transition-all duration-1000 ease-in-out';
+  const activeClass = 'opacity-100 scale-100 rotate-0';
+  const inactiveClass = 'opacity-0 scale-50 -rotate-12';
 
   return (
-    <div className="flex h-10 w-10 items-center justify-center transition-transform duration-500 hover:scale-110">
-      {getTreeStage()}
+    <div className="relative flex h-10 w-10 items-center justify-center transition-transform duration-500 hover:scale-110">
+      <SeedIcon
+        className={`${commonClass} text-muted-foreground/50 ${
+          stage === 'seed' ? activeClass : inactiveClass
+        }`}
+        aria-label="Seed"
+      />
+      <Sprout
+        className={`${commonClass} text-muted-foreground ${
+          stage === 'sprout' ? activeClass : inactiveClass
+        }`}
+        aria-label="Sprout"
+      />
+      <Leaf
+        className={`${commonClass} text-primary/70 ${
+          stage === 'leaf' ? activeClass : inactiveClass
+        }`}
+        aria-label="Small Tree"
+      />
+      <TreePine
+        className={`${commonClass} text-primary ${
+          stage === 'tree' ? activeClass : inactiveClass
+        }`}
+        aria-label="Full Grown Tree"
+      />
     </div>
   );
 }
