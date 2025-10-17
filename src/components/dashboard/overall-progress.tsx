@@ -6,12 +6,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Target } from 'lucide-react';
 import { CircularProgress } from '@/components/ui/circular-progress';
 import TreeGrowth from './tree-growth';
+import { Button } from '../ui/button';
 
 interface OverallProgressProps {
   goals: Goal[];
+  onGoalSelect: (goal: Goal) => void;
 }
 
-export default function OverallProgress({ goals }: OverallProgressProps) {
+export default function OverallProgress({ goals, onGoalSelect }: OverallProgressProps) {
   const overallProgress = useMemo(() => {
     if (goals.length === 0) return 0;
     const totalProgress = goals.reduce((sum, goal) => {
@@ -29,8 +31,7 @@ export default function OverallProgress({ goals }: OverallProgressProps) {
     return goals.map((goal) => {
       const completedTasks = goal.tasks.filter((t) => t.completed).length;
       return {
-        id: goal.id,
-        title: goal.title,
+        ...goal,
         progress:
           goal.tasks.length > 0
             ? Math.round((completedTasks / goal.tasks.length) * 100)
@@ -56,7 +57,6 @@ export default function OverallProgress({ goals }: OverallProgressProps) {
           >
             <div className="absolute flex flex-col items-center justify-center">
               <Target className="h-10 w-10 animate-pulse text-primary opacity-75" />
-              <span className="mt-1 text-2xl font-bold">{overallProgress}%</span>
             </div>
           </CircularProgress>
           <div className="text-center">
@@ -70,13 +70,15 @@ export default function OverallProgress({ goals }: OverallProgressProps) {
               key={goal.id}
               className="flex flex-col items-center gap-2 text-center"
             >
-              <CircularProgress
-                progress={goal.progress}
-                size={80}
-                strokeWidth={8}
-              >
-                <TreeGrowth progress={goal.progress} />
-              </CircularProgress>
+              <Button variant="ghost" className="h-auto p-0 rounded-full" onClick={() => onGoalSelect(goal)}>
+                <CircularProgress
+                  progress={goal.progress}
+                  size={80}
+                  strokeWidth={8}
+                >
+                  <TreeGrowth progress={goal.progress} />
+                </CircularProgress>
+              </Button>
               <div className="w-full">
                 <p className="truncate text-sm font-medium">{goal.title}</p>
                 <p className="text-xs text-muted-foreground">{goal.progress}%</p>

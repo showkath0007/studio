@@ -1,6 +1,6 @@
 
 'use client';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -10,6 +10,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -37,9 +38,20 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Download, PlusCircle } from 'lucide-react';
+import { Download, PlusCircle, Trash2 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useCurrency } from './currency-provider';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 
 const expenseSchema = z.object({
   description: z.string().min(2, 'Description is too short.'),
@@ -62,7 +74,11 @@ const initialExpenses: Expense[] = [
 
 export default function ExpenseTracker() {
   const [expenses, setExpenses] = useState<Expense[]>(initialExpenses);
-  const { currency, currencySymbol } = useCurrency();
+  const { currencySymbol } = useCurrency();
+
+  const totalExpenses = useMemo(() => {
+    return expenses.reduce((total, expense) => total + expense.amount, 0);
+  }, [expenses]);
 
   const form = useForm<z.infer<typeof expenseSchema>>({
     resolver: zodResolver(expenseSchema),
@@ -81,6 +97,10 @@ export default function ExpenseTracker() {
     };
     setExpenses([newExpense, ...expenses]);
     form.reset();
+  }
+
+  function deleteExpense(id: string) {
+    setExpenses(expenses.filter((expense) => expense.id !== id));
   }
 
   function exportToCSV() {
@@ -164,12 +184,13 @@ export default function ExpenseTracker() {
                 <TableRow>
                   <TableHead>Description</TableHead>
                   <TableHead className="hidden sm:table-cell">Category</TableHead>
-                  <TableHead className="text-right">Amount</TableHead>
+                  <TableHead>Amount</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {expenses.length === 0 ? (
-                  <TableRow><TableCell colSpan={3} className="text-center">No expenses logged yet.</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={4} className="text-center">No expenses logged yet.</TableCell></TableRow>
                 ) : (
                   expenses.map((expense) => (
                     <TableRow key={expense.id}>
@@ -178,7 +199,30 @@ export default function ExpenseTracker() {
                         <div className="text-xs text-muted-foreground sm:hidden">{expense.category} - {expense.date}</div>
                       </TableCell>
                       <TableCell className="hidden sm:table-cell">{expense.category}</TableCell>
-                      <TableCell className="text-right">{currencySymbol}{expense.amount.toFixed(2)}</TableCell>
+                      <TableCell>{currencySymbol}{expense.amount.toFixed(2)}</TableCell>
+                      <TableCell className="text-right">
+                        <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                            <Button variant="ghost" size="icon">
+                              <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                              <AlertDialogDescription>
+                                This action cannot be undone. This will permanently delete this expense.
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                              <AlertDialogAction onClick={() => deleteExpense(expense.id)}>
+                                Delete
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
+                      </TableCell>
                     </TableRow>
                   ))
                 )}
@@ -186,6 +230,12 @@ export default function ExpenseTracker() {
             </Table>
           </ScrollArea>
         </CardContent>
+        <CardFooter className="flex justify-end font-bold text-lg">
+          <div className="flex items-center gap-4">
+            <span>Total</span>
+            <span>{currencySymbol}{totalExpenses.toFixed(2)}</span>
+          </div>
+        </CardFooter>
       </Card>
     </div>
   );

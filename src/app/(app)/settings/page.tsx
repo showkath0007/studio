@@ -103,10 +103,20 @@ export default function SettingsPage() {
             <div className="flex items-center gap-3">
               <Wallet className="h-5 w-5 text-muted-foreground" />
               <Label htmlFor="finance-summary" className="font-medium">
-                Weekly Finance Summary
+                Finance Summary
               </Label>
             </div>
-            <Switch id="finance-summary" />
+             <Select defaultValue="weekly">
+              <SelectTrigger className="w-[180px]">
+                <SelectValue placeholder="Select frequency" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none">None</SelectItem>
+                <SelectItem value="weekly">Weekly</SelectItem>
+                <SelectItem value="monthly">Monthly</SelectItem>
+                <SelectItem value="yearly">Yearly</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
           <div className="flex items-center justify-between space-x-2 rounded-lg border p-4">
             <div className="flex items-center gap-3">

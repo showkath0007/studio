@@ -31,7 +31,10 @@ export function MoodTracker() {
     let goalProgress = 0;
     if (goals.length > 0) {
       const totalGoalProgress = goals.reduce((sum, goal) => {
-        if (goal.tasks.length === 0) return sum + (goal.progress || 0);
+        if (goal.tasks.length === 0) {
+          // If a goal has no tasks, consider its own progress value, defaulting to 0 or 100
+          return sum + (goal.progress === 100 ? 100 : (goal.progress || 0));
+        }
         const completedTasks = goal.tasks.filter((t) => t.completed).length;
         return sum + Math.round((completedTasks / goal.tasks.length) * 100);
       }, 0);
@@ -56,17 +59,21 @@ export function MoodTracker() {
     }
 
     // Average the two, but give a score even if one is empty
-    if (goals.length > 0 && hobbies.length > 0) {
-      return (goalProgress + hobbyProgress) / 2;
-    }
-    if (goals.length > 0) return goalProgress;
-    if (hobbies.length > 0) return hobbyProgress;
-    return 0;
-  }, [goals, hobbies]);
+    const validProgresses = [];
+    if (goals.length > 0) validProgresses.push(goalProgress);
+    if (hobbies.length > 0) validProgresses.push(hobbyProgress);
 
-  const moodIndex = Math.floor((overallProgress / 100) * (moodEmojis.length - 1));
-  const emoji = moodEmojis[moodIndex] || '😐';
-  const tooltipText = moodTooltips[moodIndex] || 'Keep it up!';
+    if (validProgresses.length === 0) return 0;
+    
+    const totalAverage = validProgresses.reduce((sum, p) => sum + p, 0) / validProgresses.length;
+    return totalAverage;
+  }, [goals, hobbies]);
+  
+  const roundedProgress = Math.round(overallProgress);
+
+  const moodIndex = Math.floor((roundedProgress / 100) * (moodEmojis.length - 1));
+  const emoji = roundedProgress === 100 ? '🤩' : moodEmojis[moodIndex] || '😐';
+  const tooltipText = roundedProgress === 100 ? moodTooltips[moodEmojis.length - 1] : moodTooltips[moodIndex] || 'Keep it up!';
 
   return (
     <TooltipProvider>
@@ -78,7 +85,7 @@ export function MoodTracker() {
         </TooltipTrigger>
         <TooltipContent>
           <p>{tooltipText}</p>
-          <p className="text-xs text-muted-foreground">Overall Progress: {Math.round(overallProgress)}%</p>
+          <p className="text-xs text-muted-foreground">Overall Progress: {roundedProgress}%</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>
