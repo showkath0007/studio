@@ -7,6 +7,7 @@ interface CircularProgressProps {
   size?: number;
   strokeWidth?: number;
   className?: string;
+  children?: React.ReactNode;
 }
 
 export const CircularProgress = ({
@@ -14,6 +15,7 @@ export const CircularProgress = ({
   size = 100,
   strokeWidth = 10,
   className,
+  children,
 }: CircularProgressProps) => {
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -48,6 +50,11 @@ export const CircularProgress = ({
           style={{ transform: 'rotate(-90deg)', transformOrigin: '50% 50%' }}
         />
       </svg>
+      {children && (
+        <div className="absolute flex items-center justify-center">
+          {children}
+        </div>
+      )}
     </div>
   );
 };
