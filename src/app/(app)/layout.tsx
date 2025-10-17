@@ -102,6 +102,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                       <div className="w-full flex-1">
                         {/* Future top bar content can go here */}
                       </div>
+                      <div className="flex items-center gap-2">
+                        <span className="hidden text-sm font-medium sm:inline-block">Hello, User!</span>
+                      </div>
                       <ThemeToggle />
                       <MoodTracker />
                       <PointsDisplay />
