@@ -2,7 +2,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { IndianRupee, Trophy, LayoutDashboard, Settings, Target, Heart } from 'lucide-react';
+import { TrendingUp, Trophy, LayoutDashboard, Settings, Target, Heart } from 'lucide-react';
 
 import {
   SidebarProvider,
@@ -33,7 +33,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const navItems = [
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, color: 'text-sky-500' },
     { href: '/goals', label: 'Goals', icon: Target, color: 'text-red-500' },
-    { href: '/finance', label: 'Finance', icon: IndianRupee, color: 'text-amber-500' },
+    { href: '/finance', label: 'Finance', icon: TrendingUp, color: 'text-amber-500' },
     { href: '/hobbies', label: 'Hobbies', icon: Heart, color: 'text-rose-500' },
     { href: '/leaderboard', label: 'Leaderboard', icon: Trophy, color: 'text-purple-500' },
     { href: '/settings', label: 'Settings', icon: Settings, color: 'text-slate-500' },
