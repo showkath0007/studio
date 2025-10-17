@@ -78,15 +78,15 @@ export default function GoalDetailDialog({
   open,
   onOpenChange,
 }: GoalDetailDialogProps) {
-  const { goals, updateTask } = useGoals();
+  const { updateTask } = useGoals();
   const { toast } = useToast();
   const { triggerConfetti } = useConfetti();
   const { addPoints } = usePoints();
-  
-  const goal = useMemo(
-    () => goals.find((g) => g.id === initialGoal?.id),
-    [goals, initialGoal]
-  );
+  const [goal, setGoal] = useState<Goal | null>(initialGoal);
+
+  useEffect(() => {
+    setGoal(initialGoal);
+  }, [initialGoal]);
 
   const [wasCompleted, setWasCompleted] = useState(goal?.progress === 100);
 
@@ -116,6 +116,12 @@ export default function GoalDetailDialog({
   
   const handleTaskToggle = (taskId: string, checked: boolean) => {
     if (!goal) return;
+    
+    // Update local state first for immediate feedback
+    const updatedTasks = goal.tasks.map(t => t.id === taskId ? { ...t, completed: checked } : t);
+    setGoal({ ...goal, tasks: updatedTasks });
+
+    // Then, update the global state
     updateTask(goal.id, taskId, checked);
     if (checked) {
       const title = 'Great job!';

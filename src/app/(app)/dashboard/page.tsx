@@ -12,9 +12,9 @@ export default function DashboardPage() {
   const { goals } = useGoals();
   const [selectedGoal, setSelectedGoal] = useState<Goal | null>(null);
 
-  const handleSelectGoal = useCallback((goal: Goal) => {
+  const handleSelectGoal = (goal: Goal) => {
     setSelectedGoal(goal);
-  }, []);
+  };
 
   return (
     <>
