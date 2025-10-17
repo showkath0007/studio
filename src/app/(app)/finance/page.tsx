@@ -19,11 +19,11 @@ function FinancePageContent() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-5 lg:items-start">
-        <div className="lg:col-span-3">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-5 lg:grid-cols-3 lg:items-start">
+        <div className="md:col-span-3 lg:col-span-2">
           <ExpenseTracker />
         </div>
-        <div className="space-y-8 lg:col-span-2">
+        <div className="space-y-8 md:col-span-2 lg:col-span-1">
           <Wallet />
           <FinanceCalculator />
           <AiAdvisor />

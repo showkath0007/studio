@@ -56,7 +56,7 @@ function GoalsPageContent() {
         </AddGoalDialog>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 items-start md:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start md:gap-8">
         {/* Long-term Goals Section */}
         <section className="space-y-6">
           <h2 className="text-2xl font-bold font-headline">Long-term Goals</h2>
