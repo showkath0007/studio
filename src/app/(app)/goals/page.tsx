@@ -1,3 +1,4 @@
+
 'use client';
 
 import AddGoalDialog from '@/components/goals/add-goal-dialog';
@@ -149,7 +150,7 @@ const GoalCategorySection = ({
   return (
     <div className="space-y-4">
       <h3 className="text-xl font-semibold font-headline">{title}</h3>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-1">
         {goals.map((goal) => (
           <GoalCard key={goal.id} goal={goal} onGoalComplete={onGoalComplete} />
         ))}
@@ -239,7 +240,7 @@ export default function GoalsPage() {
         </AddGoalDialog>
       </div>
 
-      <div className="space-y-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h2 className="text-2xl font-bold font-headline">Long-term Goals</h2>
