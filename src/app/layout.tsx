@@ -1,7 +1,9 @@
+
 import type { Metadata } from 'next';
 import { Alegreya } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
   title: 'Klaryntis',
@@ -30,9 +32,10 @@ export default function RootLayout({
       <body
         className={`${alegreya.variable} ${alegreyaHeadline.variable} font-body antialiased`}
       >
-        {children}
+        <FirebaseClientProvider>{children}</FirebaseClientProvider>
         <Toaster />
       </body>
     </html>
   );
 }
+

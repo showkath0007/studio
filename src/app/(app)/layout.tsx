@@ -1,8 +1,9 @@
 
 'use client';
 
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { TrendingUp, Trophy, LayoutDashboard, Settings, Target, Heart, BookOpen } from 'lucide-react';
+import { useEffect } from 'react';
 
 import {
   SidebarProvider,
@@ -28,9 +29,27 @@ import { GoalsProvider } from '@/components/goals/goals-provider';
 import { HobbiesProvider } from '@/components/hobbies/hobbies-provider';
 import { StudyProvider } from '@/components/study/study-provider';
 import PageTransition from '@/components/page-transition';
+import { FirebaseClientProvider, useUser, useFirestore, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
+import { useDoc } from '@/firebase/firestore/use-doc';
 
-export default function AppLayout({ children }: { children: React.ReactNode }) {
+function AppLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
+
+  const userProfileRef = useMemoFirebase(
+    () => (user ? doc(firestore, 'users', user.uid) : null),
+    [firestore, user]
+  );
+  const { data: userProfile } = useDoc(userProfileRef);
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [isUserLoading, user, router]);
 
   const navItems = [
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, color: 'text-sky-500' },
@@ -41,6 +60,17 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     { href: '/leaderboard', label: 'Leaderboard', icon: Trophy, color: 'text-purple-500' },
     { href: '/settings', label: 'Settings', icon: Settings, color: 'text-slate-500' },
   ];
+
+  if (isUserLoading || !user) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        <Icons.logo className="h-16 w-16 animate-pulse text-primary" />
+      </div>
+    );
+  }
+
+  const displayName = userProfile?.name || 'User';
+  const displayEmail = user.email || 'user@klaryntis.com';
 
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
@@ -86,15 +116,15 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                         <div className="flex items-center gap-3 p-2">
                           <Avatar className="h-9 w-9">
                             <AvatarImage
-                              src="https://picsum.photos/seed/user/100/100"
+                              src={user.photoURL || `https://picsum.photos/seed/${user.uid}/100/100`}
                               data-ai-hint="person face"
                             />
-                            <AvatarFallback>U</AvatarFallback>
+                            <AvatarFallback>{displayName.charAt(0)}</AvatarFallback>
                           </Avatar>
-                          <div className="flex flex-col">
-                            <span className="text-sm font-medium">User</span>
-                            <span className="text-xs text-muted-foreground">
-                              user@klaryntis.com
+                          <div className="flex flex-col overflow-hidden">
+                            <span className="text-sm font-medium truncate">{displayName}</span>
+                            <span className="text-xs text-muted-foreground truncate">
+                              {displayEmail}
                             </span>
                           </div>
                         </div>
@@ -107,7 +137,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                           {/* Future top bar content can go here */}
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className="hidden text-sm font-medium sm:inline-block">Hello, User!</span>
+                          <span className="hidden text-sm font-medium sm:inline-block">Hello, {displayName}!</span>
                         </div>
                         <ThemeToggle />
                         <MoodTracker />
@@ -125,5 +155,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </ConfettiProvider>
       </PointsProvider>
     </ThemeProvider>
+  );
+}
+
+
+export default function AppLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <FirebaseClientProvider>
+      <AppLayoutContent>{children}</AppLayoutContent>
+    </FirebaseClientProvider>
   );
 }
