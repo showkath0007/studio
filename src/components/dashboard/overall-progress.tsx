@@ -2,8 +2,8 @@
 import { useMemo } from 'react';
 import type { Goal } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
 import { Target } from 'lucide-react';
+import { CircularProgress } from '@/components/ui/circular-progress';
 
 interface OverallProgressProps {
   goals: Goal[];
@@ -17,7 +17,7 @@ export default function OverallProgress({ goals }: OverallProgressProps) {
       const progress =
         goal.tasks.length > 0
           ? Math.round((completedTasks / goal.tasks.length) * 100)
-          : 0;
+          : goal.progress || 0;
       return sum + progress;
     }, 0);
     return Math.round(totalProgress / goals.length);
@@ -32,7 +32,7 @@ export default function OverallProgress({ goals }: OverallProgressProps) {
         progress:
           goal.tasks.length > 0
             ? Math.round((completedTasks / goal.tasks.length) * 100)
-            : 0,
+            : goal.progress || 0,
       };
     });
   }, [goals]);
@@ -45,25 +45,22 @@ export default function OverallProgress({ goals }: OverallProgressProps) {
           Overall Progress
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <div>
-          <div className="mb-2 flex justify-between">
-            <span className="text-lg font-bold">Total Progress</span>
-            <span className="text-lg font-bold">{overallProgress}%</span>
+      <CardContent className="space-y-6">
+        <div className="flex flex-col items-center justify-center gap-4">
+          <CircularProgress progress={overallProgress} size={120} strokeWidth={12} />
+          <div className="text-center">
+            <p className="text-3xl font-bold">{overallProgress}%</p>
+            <p className="text-muted-foreground">Total Progress</p>
           </div>
-          <Progress
-            value={overallProgress}
-            aria-label={`Overall progress: ${overallProgress}%`}
-          />
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">
           {progressByGoal.map((goal) => (
-            <div key={goal.id}>
-              <div className="mb-1 flex justify-between text-sm">
-                <span className="text-muted-foreground">{goal.title}</span>
-                <span className="font-medium">{goal.progress}%</span>
+            <div key={goal.id} className="flex flex-col items-center gap-2 text-center">
+               <CircularProgress progress={goal.progress} size={60} strokeWidth={6} />
+              <div className="w-full">
+                <p className="truncate text-sm font-medium">{goal.title}</p>
+                <p className="text-xs text-muted-foreground">{goal.progress}%</p>
               </div>
-              <Progress value={goal.progress} />
             </div>
           ))}
         </div>
