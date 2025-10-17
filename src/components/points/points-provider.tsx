@@ -1,7 +1,6 @@
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { Gem } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface PointsContextType {
@@ -38,8 +37,7 @@ export const PointsDisplay = () => {
 
   return (
     <Button variant="outline" className="relative">
-      <Gem className="mr-2 h-4 w-4 text-primary" />
-      <span className="font-bold">{points}</span>
+      <span className="font-bold">{points} XP</span>
       <span className="sr-only">Points</span>
     </Button>
   );
