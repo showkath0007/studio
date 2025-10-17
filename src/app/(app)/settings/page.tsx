@@ -19,9 +19,9 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { BellRing, Calendar, Wallet, Banknote } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
-import { useFinance, type Currency } from '@/components/finance/finance-provider';
+import { useFinance, type Currency, FinanceProvider } from '@/components/finance/finance-provider';
 
-export default function SettingsPage() {
+function SettingsPageContent() {
   const { currency, setCurrency } = useFinance();
 
   return (
@@ -141,4 +141,12 @@ export default function SettingsPage() {
       </Card>
     </div>
   );
+}
+
+export default function SettingsPage() {
+  return (
+    <FinanceProvider>
+      <SettingsPageContent />
+    </FinanceProvider>
+  )
 }

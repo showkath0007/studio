@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState } from 'react';
 import OverallProgress from '@/components/dashboard/overall-progress';
 import { RankMeter } from '@/components/points/rank-meter';
 import type { Goal } from '@/lib/types';

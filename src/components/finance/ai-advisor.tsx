@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -12,10 +13,6 @@ import {
 } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
-import {
-  analyzeSpendingHabits,
-  type AnalyzeSpendingHabitsOutput,
-} from '@/ai/flows/analyze-spending-habits';
 import { Skeleton } from '../ui/skeleton';
 
 const sampleSpendingData = `
@@ -31,29 +28,16 @@ const sampleSpendingData = `
 
 export default function AiAdvisor() {
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<AnalyzeSpendingHabitsOutput | null>(
-    null
-  );
   const { toast } = useToast();
 
   const handleAnalysis = async () => {
     setLoading(true);
-    setResult(null);
-    try {
-      const response = await analyzeSpendingHabits({
-        spendingData: sampleSpendingData,
-      });
-      setResult(response);
-    } catch (error) {
-      console.error(error);
-      toast({
-        variant: 'destructive',
-        title: 'Analysis Failed',
-        description: 'Could not get AI-powered insights. Please try again later.',
-      });
-    } finally {
-      setLoading(false);
-    }
+    toast({
+      title: 'AI Advisor Not Available',
+      description: 'The AI features are currently disabled. Please try again later.',
+      variant: 'destructive'
+    })
+    setLoading(false);
   };
 
   return (
@@ -87,28 +71,6 @@ export default function AiAdvisor() {
               <Skeleton className="h-6 w-1/3" />
               <Skeleton className="h-4 w-full" />
               <Skeleton className="h-4 w-full" />
-            </div>
-          </div>
-        )}
-
-        {result && (
-          <div className="animate-in fade-in-50 space-y-4">
-            <Alert>
-              <AlertTitle className="font-headline">
-                Spending Summary
-              </AlertTitle>
-              <AlertDescription>{result.summary}</AlertDescription>
-            </Alert>
-
-            <div>
-              <h4 className="mb-2 flex items-center gap-2 font-semibold">
-                <Lightbulb className="h-4 w-4" /> Personalized Tips
-              </h4>
-              <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
-                {result.tips.map((tip, index) => (
-                  <li key={index}>{tip}</li>
-                ))}
-              </ul>
             </div>
           </div>
         )}
