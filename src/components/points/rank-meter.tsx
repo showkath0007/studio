@@ -13,7 +13,7 @@ import { Progress } from '@/components/ui/progress';
 import { Shield } from 'lucide-react';
 
 const ranks = [
-  { name: 'Novice', minXp: 0,maxXp: 99 },
+  { name: 'Novice', minXp: 0, maxXp: 99 },
   { name: 'Apprentice', minXp: 100, maxXp: 249 },
   { name: 'Adept', minXp: 250, maxXp: 499 },
   { name: 'Expert', minXp: 500, maxXp: 999 },
@@ -36,35 +36,29 @@ export function RankMeter() {
           100
       )
     : 100;
-  
+
   const xpForNext = nextRank ? nextRank.minXp - points : 0;
 
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="p-4">
         <div className="flex items-center gap-3">
-          <Shield className="h-6 w-6 text-primary" />
-          <CardTitle className="font-headline">Your Rank</CardTitle>
+          <Shield className="h-5 w-5 text-primary" />
+          <CardTitle className="font-headline text-lg">Your Rank</CardTitle>
         </div>
-        <CardDescription>
-          Earn XP by completing goals and hobbies to level up.
-        </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="text-center">
-          <p className="text-2xl font-bold text-primary">{currentRank.name}</p>
+      <CardContent className="space-y-2 p-4 pt-0">
+        <div className="flex items-baseline justify-between">
+          <p className="text-xl font-bold text-primary">{currentRank.name}</p>
           <p className="text-sm text-muted-foreground">{points} XP</p>
         </div>
         <div>
-          <div className="mb-2 flex justify-between text-xs font-medium text-muted-foreground">
-            <span>Progress to next rank</span>
-            {nextRank ? (
-              <span>{xpForNext} XP to {nextRank.name}</span>
-            ) : (
-              <span>Max Rank Reached!</span>
-            )}
-          </div>
-          <Progress value={progressToNextRank} />
+          <Progress value={progressToNextRank} className="h-2" />
+          {nextRank && (
+            <p className="mt-1 text-right text-xs text-muted-foreground">
+              {xpForNext} XP to {nextRank.name}
+            </p>
+          )}
         </div>
       </CardContent>
     </Card>
