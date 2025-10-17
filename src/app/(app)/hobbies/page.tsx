@@ -16,6 +16,7 @@ import type { Hobby } from '@/lib/types';
 import { useHobbies } from '@/components/hobbies/hobbies-provider';
 import AddHobbyDialog from '@/components/hobbies/add-hobby-dialog';
 import { Badge } from '@/components/ui/badge';
+import AiHobbySuggester from '@/components/hobbies/ai-hobby-suggester';
 
 function HobbyCard({ hobby }: { hobby: Hobby }) {
   const { updateHobbyLog } = useHobbies();
@@ -117,6 +118,9 @@ export default function HobbiesPage() {
           <Button>Add Hobby</Button>
         </AddHobbyDialog>
       </div>
+
+      <AiHobbySuggester onAddHobby={handleAddHobby} />
+
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {hobbies.map((hobby) => (
           <HobbyCard key={hobby.id} hobby={hobby} />
