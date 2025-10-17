@@ -1,0 +1,436 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user in the Klaryntis app.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The user's name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "dateJoined": {
+          "type": "string",
+          "description": "The date and time the user joined the application.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "dateJoined"
+      ]
+    },
+    "Goal": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Goal",
+      "type": "object",
+      "description": "Represents a goal the user wants to achieve.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the goal entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Goal)"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the goal."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the goal."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "The date the goal was started.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "The date the goal is expected to be completed.",
+          "format": "date-time"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of goal (e.g., daily, long-term)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "description",
+        "startDate",
+        "endDate",
+        "type"
+      ]
+    },
+    "Task": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Task",
+      "type": "object",
+      "description": "Represents a task that contributes to a goal.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the task entity."
+        },
+        "goalId": {
+          "type": "string",
+          "description": "Reference to Goal. (Relationship: Goal 1:N Task)"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the task."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the task."
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "The date the task is due.",
+          "format": "date-time"
+        },
+        "isCompleted": {
+          "type": "boolean",
+          "description": "Indicates whether the task is completed."
+        }
+      },
+      "required": [
+        "id",
+        "goalId",
+        "title",
+        "description",
+        "dueDate",
+        "isCompleted"
+      ]
+    },
+    "Milestone": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Milestone",
+      "type": "object",
+      "description": "Represents a milestone in achieving a goal.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the milestone entity."
+        },
+        "goalId": {
+          "type": "string",
+          "description": "Reference to Goal. (Relationship: Goal 1:N Milestone)"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the milestone."
+        },
+        "description": {
+          "type": "string",
+          "description": "A detailed description of the milestone."
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "The date the milestone is due.",
+          "format": "date-time"
+        },
+        "isCompleted": {
+          "type": "boolean",
+          "description": "Indicates whether the milestone is completed."
+        }
+      },
+      "required": [
+        "id",
+        "goalId",
+        "title",
+        "description",
+        "dueDate",
+        "isCompleted"
+      ]
+    },
+    "FinanceRecord": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FinanceRecord",
+      "type": "object",
+      "description": "Represents a financial transaction record.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the finance record entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N FinanceRecord)"
+        },
+        "date": {
+          "type": "string",
+          "description": "The date of the transaction.",
+          "format": "date-time"
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount of the transaction."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the transaction."
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of the transaction (e.g., food, transportation)."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of transaction (e.g., expense, income)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "date",
+        "amount",
+        "description",
+        "category",
+        "type"
+      ]
+    },
+    "Hobby": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Hobby",
+      "type": "object",
+      "description": "Represents a user's hobby.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the hobby entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Hobby)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the hobby."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the hobby."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "description"
+      ]
+    },
+    "HobbyProgress": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "HobbyProgress",
+      "type": "object",
+      "description": "Represents a user's progress in a hobby.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the hobby progress entity."
+        },
+        "hobbyId": {
+          "type": "string",
+          "description": "Reference to Hobby. (Relationship: Hobby 1:N HobbyProgress)"
+        },
+        "date": {
+          "type": "string",
+          "description": "The date of the progress record.",
+          "format": "date-time"
+        },
+        "timeSpent": {
+          "type": "number",
+          "description": "The time spent on the hobby in minutes."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Notes about the progress."
+        }
+      },
+      "required": [
+        "id",
+        "hobbyId",
+        "date",
+        "timeSpent",
+        "notes"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles.  Authorization is based on path ownership (request.auth.uid == userId).",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/goals/{goalId}",
+        "definition": {
+          "entityName": "Goal",
+          "schema": {
+            "$ref": "#/backend/entities/Goal"
+          },
+          "description": "Stores user goals. Authorization is based on path ownership (request.auth.uid == userId).",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "goalId",
+              "description": "The unique identifier of the goal."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/goals/{goalId}/tasks/{taskId}",
+        "definition": {
+          "entityName": "Task",
+          "schema": {
+            "$ref": "#/backend/entities/Task"
+          },
+          "description": "Stores tasks associated with a user's goal. Authorization is based on path ownership (request.auth.uid == userId).",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "goalId",
+              "description": "The unique identifier of the goal."
+            },
+            {
+              "name": "taskId",
+              "description": "The unique identifier of the task."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/goals/{goalId}/milestones/{milestoneId}",
+        "definition": {
+          "entityName": "Milestone",
+          "schema": {
+            "$ref": "#/backend/entities/Milestone"
+          },
+          "description": "Stores milestones associated with a user's goal. Authorization is based on path ownership (request.auth.uid == userId).",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "goalId",
+              "description": "The unique identifier of the goal."
+            },
+            {
+              "name": "milestoneId",
+              "description": "The unique identifier of the milestone."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/finance_records/{financeRecordId}",
+        "definition": {
+          "entityName": "FinanceRecord",
+          "schema": {
+            "$ref": "#/backend/entities/FinanceRecord"
+          },
+          "description": "Stores financial records for a user. Authorization is based on path ownership (request.auth.uid == userId).",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "financeRecordId",
+              "description": "The unique identifier of the finance record."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/hobbies/{hobbyId}",
+        "definition": {
+          "entityName": "Hobby",
+          "schema": {
+            "$ref": "#/backend/entities/Hobby"
+          },
+          "description": "Stores hobbies for a user. Authorization is based on path ownership (request.auth.uid == userId).",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "hobbyId",
+              "description": "The unique identifier of the hobby."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/hobbies/{hobbyId}/progress/{hobbyProgressId}",
+        "definition": {
+          "entityName": "HobbyProgress",
+          "schema": {
+            "$ref": "#/backend/entities/HobbyProgress"
+          },
+          "description": "Stores hobby progress records for a user's hobby. Authorization is based on path ownership (request.auth.uid == userId).",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "hobbyId",
+              "description": "The unique identifier of the hobby."
+            },
+            {
+              "name": "hobbyProgressId",
+              "description": "The unique identifier of the hobby progress record."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to be secure, scalable, and easily debuggable, following the core design principles and strategy mandates outlined. It prioritizes authorization independence, clarity of intent, and adherence to DBAC principles. The structure leverages path-based ownership and denormalization to avoid hierarchical authorization dependencies, enabling atomic operations and simplified security rules. Segregation of data into distinct collections based on security requirements ensures a homogeneous security posture and enables secure list operations (QAPs). The design incorporates explicit state modeling, predictable schema, and radical consistency in naming conventions to enhance data clarity and predictability.\n\nSpecifically:\n\n*   **Users:** User data is stored in `/users/{userId}`, allowing easy ownership-based security rules.\n*   **Goals, Tasks, Milestones, FinanceRecords, Hobbies, and HobbyProgress:** These are modeled as subcollections under `/users/{userId}` to ensure clear ownership and access control. This structure inherently supports QAPs because listing operations are scoped to a user's data.\n\nThis design achieves Authorization Independence by relying solely on `request.auth.uid` and avoiding `get()` calls in security rules.  Path-based ownership ensures that only the authenticated user can access their own data. The structural segregation of user-owned data supports secure `list` operations, as the rules can simply verify that `request.auth.uid == userId`.\n"
+  }
+}
