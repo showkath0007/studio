@@ -24,7 +24,6 @@ import { ConfettiProvider } from '@/components/points/confetti-provider';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { MoodTracker } from '@/components/mood/mood-tracker';
-import PageTransition from '@/components/page-transition';
 import { FirebaseClientProvider, useUser, useFirestore, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { useDoc } from '@/firebase/firestore/use-doc';
@@ -146,7 +145,7 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
                   <PointsDisplay />
                 </header>
                 <main className="flex-1 overflow-y-auto p-4 sm:p-6">
-                  <PageTransition>{children}</PageTransition>
+                  {children}
                 </main>
               </div>
             </SidebarInset>
