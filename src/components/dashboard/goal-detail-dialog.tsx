@@ -73,6 +73,17 @@ export default function GoalDetailDialog({
   const handleTaskToggle = (taskId: string, checked: boolean) => {
     if (!goal) return;
     updateTask(goal.id, taskId, checked);
+    if (checked) {
+      toast({
+        title: 'Great job!',
+        description: 'One step closer to your goal. Keep it up!',
+      });
+    } else {
+      toast({
+        title: "It's okay!",
+        description: 'Every step counts, even the ones you re-take. You can do it!',
+      });
+    }
   };
 
   const handleCompleteGoal = useCallback(() => {

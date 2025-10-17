@@ -21,6 +21,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import TreeGrowth from './tree-growth';
 import { Badge } from '@/components/ui/badge';
+import { useToast } from '@/hooks/use-toast';
 
 interface GoalCardProps {
   goal: Goal;
@@ -30,6 +31,7 @@ interface GoalCardProps {
 export default function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
   const { updateTask } = useGoals();
   const [wasCompleted, setWasCompleted] = useState(goal.progress === 100);
+  const { toast } = useToast();
 
   const progress = useMemo(() => {
     if (!goal) return 0;
@@ -43,6 +45,17 @@ export default function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
 
   const handleTaskToggle = (taskId: string, checked: boolean) => {
     updateTask(goal.id, taskId, checked);
+    if (checked) {
+      toast({
+        title: 'Great job!',
+        description: 'One step closer to your goal. Keep it up!',
+      });
+    } else {
+      toast({
+        title: "It's okay!",
+        description: 'Every step counts, even the ones you re-take. You can do it!',
+      });
+    }
   };
 
   useEffect(() => {
