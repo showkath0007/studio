@@ -21,6 +21,7 @@ import { Button } from '../ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { useConfetti } from '../points/confetti-provider';
 import { usePoints } from '../points/points-provider';
+import { showNotification } from '@/lib/notifications';
 
 interface GoalDetailDialogProps {
   goal: Goal | null;
@@ -74,15 +75,21 @@ export default function GoalDetailDialog({
     if (!goal) return;
     updateTask(goal.id, taskId, checked);
     if (checked) {
+      const title = 'Great job!';
+      const description = 'One step closer to your goal. Keep it up!';
       toast({
-        title: 'Great job!',
-        description: 'One step closer to your goal. Keep it up!',
+        title,
+        description,
       });
+      showNotification(title, description);
     } else {
+      const title = "It's okay!";
+      const description = 'Every step counts, even the ones you re-take. You can do it!';
       toast({
-        title: "It's okay!",
-        description: 'Every step counts, even the ones you re-take. You can do it!',
+        title,
+        description,
       });
+      showNotification(title, description);
     }
   };
 

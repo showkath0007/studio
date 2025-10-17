@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import type { Goal } from '@/lib/types';
 import { useGoals } from '@/components/goals/goals-provider';
 import {
@@ -22,6 +22,7 @@ import { Label } from '@/components/ui/label';
 import TreeGrowth from './tree-growth';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
+import { showNotification } from '@/lib/notifications';
 
 interface GoalCardProps {
   goal: Goal;
@@ -46,15 +47,21 @@ export default function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
   const handleTaskToggle = (taskId: string, checked: boolean) => {
     updateTask(goal.id, taskId, checked);
     if (checked) {
+      const title = 'Great job!';
+      const description = 'One step closer to your goal. Keep it up!';
       toast({
-        title: 'Great job!',
-        description: 'One step closer to your goal. Keep it up!',
+        title,
+        description,
       });
+      showNotification(title, description);
     } else {
+      const title = "It's okay!";
+      const description = 'Every step counts, even the ones you re-take. You can do it!';
       toast({
-        title: "It's okay!",
-        description: 'Every step counts, even the ones you re-take. You can do it!',
+        title,
+        description,
       });
+      showNotification(title, description);
     }
   };
 
