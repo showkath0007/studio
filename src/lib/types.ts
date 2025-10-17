@@ -8,6 +8,7 @@ export type Goal = {
   id: string;
   title: string;
   type: 'daily' | 'long-term';
+  category: string;
   progress: number;
   tasks: Task[];
 };
@@ -18,13 +19,18 @@ export type Hobby = {
   icon: React.ElementType;
   description: string;
   log: number[];
-  weeklyGoal: number; 
+  weeklyGoal: number;
 };
 
 export type Expense = {
   id: string;
   description: string;
   amount: number;
-  category: 'Groceries' | 'Utilities' | 'Entertainment' | 'Transport' | 'Other';
+  category:
+    | 'Groceries'
+    | 'Utilities'
+    | 'Entertainment'
+    | 'Transport'
+    | 'Other';
   date: string;
 };

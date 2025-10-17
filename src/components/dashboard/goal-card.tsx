@@ -5,6 +5,7 @@ import type { Goal } from '@/lib/types';
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -18,6 +19,7 @@ import {
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import TreeGrowth from './tree-growth';
+import { Badge } from '@/components/ui/badge';
 
 interface GoalCardProps {
   goal: Goal;
@@ -43,9 +45,12 @@ export default function GoalCard({ goal }: GoalCardProps) {
     <Card className="flex flex-col">
       <CardHeader>
         <div className="flex items-start justify-between">
+          <div className='flex flex-col gap-2'>
           <CardTitle className="font-headline text-lg pr-4">
             {goal.title}
           </CardTitle>
+          <Badge variant="secondary" className="w-fit">{goal.category}</Badge>
+          </div>
           <TreeGrowth progress={progress} />
         </div>
       </CardHeader>
