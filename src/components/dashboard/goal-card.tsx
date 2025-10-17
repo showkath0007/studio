@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import type { Goal } from '@/lib/types';
 import {
   Card,
@@ -23,16 +23,34 @@ import { Badge } from '@/components/ui/badge';
 
 interface GoalCardProps {
   goal: Goal;
+  onGoalComplete: (goal: Goal) => void;
 }
 
-export default function GoalCard({ goal }: GoalCardProps) {
+export default function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
   const [tasks, setTasks] = useState(goal.tasks);
+  const [isCompleted, setIsCompleted] = useState(false);
+
+  const prevProgress = useMemo(() => {
+    if (tasks.length === 0) return goal.progress || 0;
+    const completedTasks = goal.tasks.filter((t) => t.completed).length;
+    return Math.round((completedTasks / tasks.length) * 100);
+  }, [goal.tasks, tasks.length, goal.progress]);
 
   const progress = useMemo(() => {
     if (tasks.length === 0) return 0;
     const completedTasks = tasks.filter((t) => t.completed).length;
     return Math.round((completedTasks / tasks.length) * 100);
   }, [tasks]);
+
+  useEffect(() => {
+    if (progress === 100 && prevProgress < 100 && !isCompleted) {
+      onGoalComplete(goal);
+      setIsCompleted(true); // Prevents firing multiple times
+    }
+    if (progress < 100 && isCompleted) {
+      setIsCompleted(false);
+    }
+  }, [progress, prevProgress, goal, onGoalComplete, isCompleted]);
 
   const handleTaskToggle = (taskId: string) => {
     const updatedTasks = tasks.map((task) =>
@@ -45,11 +63,13 @@ export default function GoalCard({ goal }: GoalCardProps) {
     <Card className="flex flex-col">
       <CardHeader>
         <div className="flex items-start justify-between">
-          <div className='flex flex-col gap-2'>
-          <CardTitle className="font-headline text-lg pr-4">
-            {goal.title}
-          </CardTitle>
-          <Badge variant="secondary" className="w-fit">{goal.category}</Badge>
+          <div className="flex flex-col gap-2">
+            <CardTitle className="font-headline text-lg pr-4">
+              {goal.title}
+            </CardTitle>
+            <Badge variant="secondary" className="w-fit">
+              {goal.category}
+            </Badge>
           </div>
           <TreeGrowth progress={progress} />
         </div>

@@ -1,4 +1,3 @@
-
 'use client';
 
 import AddGoalDialog from '@/components/goals/add-goal-dialog';
@@ -13,6 +12,9 @@ import {
 } from '@/components/ui/select';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { usePoints } from '@/components/points/points-provider';
+import { useToast } from '@/hooks/use-toast';
+import { useConfetti } from '@/components/points/confetti-provider';
 
 const mockGoals: Goal[] = [
   {
@@ -136,9 +138,11 @@ const dailyCategories = [
 const GoalCategorySection = ({
   title,
   goals,
+  onGoalComplete,
 }: {
   title: string;
   goals: Goal[];
+  onGoalComplete: (goal: Goal) => void;
 }) => {
   if (goals.length === 0) return null;
 
@@ -147,7 +151,7 @@ const GoalCategorySection = ({
       <h3 className="text-xl font-semibold font-headline">{title}</h3>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {goals.map((goal) => (
-          <GoalCard key={goal.id} goal={goal} />
+          <GoalCard key={goal.id} goal={goal} onGoalComplete={onGoalComplete} />
         ))}
       </div>
     </div>
@@ -159,6 +163,19 @@ export default function GoalsPage() {
   const [longTermFilter, setLongTermFilter] = useState('All');
   const [dailyFilter, setDailyFilter] = useState('All');
   const [isAddGoalOpen, setIsAddGoalOpen] = useState(false);
+  const { addPoints } = usePoints();
+  const { toast } = useToast();
+  const { triggerConfetti } = useConfetti();
+
+  const handleGoalComplete = (goal: Goal) => {
+    const points = goal.type === 'long-term' ? 100 : 10;
+    addPoints(points);
+    triggerConfetti();
+    toast({
+      title: '🎉 Goal Completed! 🎉',
+      description: `You've earned ${points} points for completing "${goal.title}". Keep it up!`,
+    });
+  };
 
   const handleAddGoal = (newGoal: Goal) => {
     setGoals((prevGoals) => [newGoal, ...prevGoals]);
@@ -247,6 +264,7 @@ export default function GoalsPage() {
                     key={category}
                     title={category}
                     goals={goals}
+                    onGoalComplete={handleGoalComplete}
                   />
                 )
               )}
@@ -282,6 +300,7 @@ export default function GoalsPage() {
                     key={category}
                     title={category}
                     goals={goals}
+                    onGoalComplete={handleGoalComplete}
                   />
                 )
               )}

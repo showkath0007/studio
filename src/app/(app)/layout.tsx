@@ -17,6 +17,8 @@ import {
 } from '@/components/ui/sidebar';
 import { Icons } from '@/components/icons';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { PointsProvider, PointsDisplay } from '@/components/points/points-provider';
+import { ConfettiProvider } from '@/components/points/confetti-provider';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -30,65 +32,70 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <SidebarProvider>
-      <Sidebar>
-        <SidebarHeader>
-          <div className="flex items-center gap-2 px-2">
-            <Icons.logo className="h-8 w-8 text-primary" />
-            <span className="text-xl font-semibold font-headline">
-              Klaryntis
-            </span>
-          </div>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarMenu>
-            {navItems.map((item) => (
-              <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname.startsWith(item.href)}
-                  tooltip={{
-                    children: item.label,
-                    side: 'right',
-                    align: 'center',
-                  }}
-                >
-                  <a href={item.href}>
-                    <item.icon />
-                    <span>{item.label}</span>
-                  </a>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarContent>
-        <SidebarFooter>
-          <div className="flex items-center gap-3 p-2">
-            <Avatar className="h-9 w-9">
-              <AvatarImage
-                src="https://picsum.photos/seed/user/100/100"
-                data-ai-hint="person face"
-              />
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col">
-              <span className="text-sm font-medium">User</span>
-              <span className="text-xs text-muted-foreground">
-                user@klaryntis.com
-              </span>
-            </div>
-          </div>
-        </SidebarFooter>
-      </Sidebar>
-      <SidebarInset>
-        <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-card/80 px-4 backdrop-blur-sm lg:h-[60px] lg:px-6">
-          <SidebarTrigger className="md:hidden" />
-          <div className="w-full flex-1">
-            {/* Future top bar content can go here */}
-          </div>
-        </header>
-        <main className="flex-1 p-4 sm:p-6">{children}</main>
-      </SidebarInset>
-    </SidebarProvider>
+    <PointsProvider>
+      <ConfettiProvider>
+        <SidebarProvider>
+          <Sidebar>
+            <SidebarHeader>
+              <div className="flex items-center gap-2 px-2">
+                <Icons.logo className="h-8 w-8 text-primary" />
+                <span className="text-xl font-semibold font-headline">
+                  Klaryntis
+                </span>
+              </div>
+            </SidebarHeader>
+            <SidebarContent>
+              <SidebarMenu>
+                {navItems.map((item) => (
+                  <SidebarMenuItem key={item.href}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={pathname.startsWith(item.href)}
+                      tooltip={{
+                        children: item.label,
+                        side: 'right',
+                        align: 'center',
+                      }}
+                    >
+                      <a href={item.href}>
+                        <item.icon />
+                        <span>{item.label}</span>
+                      </a>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarContent>
+            <SidebarFooter>
+              <div className="flex items-center gap-3 p-2">
+                <Avatar className="h-9 w-9">
+                  <AvatarImage
+                    src="https://picsum.photos/seed/user/100/100"
+                    data-ai-hint="person face"
+                  />
+                  <AvatarFallback>U</AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col">
+                  <span className="text-sm font-medium">User</span>
+                  <span className="text-xs text-muted-foreground">
+                    user@klaryntis.com
+                  </span>
+                </div>
+              </div>
+            </SidebarFooter>
+          </Sidebar>
+          <SidebarInset>
+            <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-card/80 px-4 backdrop-blur-sm lg:h-[60px] lg:px-6">
+              <SidebarTrigger className="md:hidden" />
+              <div className="w-full flex-1">
+                {/* Future top bar content can go here */}
+              </div>
+              <PointsDisplay />
+            </header>
+            <main className="flex-1 p-4 sm:p-6">{children}</main>
+          </SidebarInset>
+        </SidebarProvider>
+      </ConfettiProvider>
+    </PointsProvider>
   );
 }
