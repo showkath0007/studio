@@ -56,12 +56,11 @@ const Confetti = ({ onComplete }: { onComplete: () => void }) => {
         
         const style = {
           left: `50%`,
-          '--start-y': `${100 + Math.random() * 20}vh`,
-          '--end-y': `${Math.random() * -100}vh`,
-          '--x-amplitude': `${Math.random() * 80 - 40}vw`,
-          '--x-frequency': `${Math.random() * 10 - 5}`,
+          top: `50%`,
+          '--angle': `${Math.random() * 360}deg`,
+          '--distance': `${50 + Math.random() * 50}vmax`,
+          '--duration': `${2.5 + Math.random() * 2.5}s`,
           animationDelay: `${Math.random() * 0.5}s`,
-          animationDuration: `${2.5 + Math.random() * 2.5}s`,
         };
 
         if (type === 'emoji') {
@@ -91,19 +90,20 @@ const Confetti = ({ onComplete }: { onComplete: () => void }) => {
       <style jsx>{`
         @keyframes burst {
           from {
-            transform: translateY(var(--start-y)) translateX(-50%) rotate(0);
+            transform: translate(-50%, -50%) rotate(0) scale(1);
             opacity: 1;
           }
           to {
             transform: 
-              translateY(var(--end-y)) 
-              translateX(calc(-50% + ${'sin(var(--x-frequency) * 3.141592 * var(--end-y)/-100vh) * var(--x-amplitude)'})) 
-              rotate(720deg);
+              translate(calc(-50% + cos(var(--angle)) * var(--distance)), calc(-50% + sin(var(--angle)) * var(--distance)))
+              rotate(720deg)
+              scale(0);
             opacity: 0;
           }
         }
         .animate-burst {
           animation-name: burst;
+          animation-duration: var(--duration);
           animation-timing-function: cubic-bezier(0.1, 0.8, 0.2, 1);
           animation-iteration-count: 1;
           animation-fill-mode: forwards;
