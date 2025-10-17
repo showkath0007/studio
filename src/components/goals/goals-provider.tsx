@@ -10,7 +10,7 @@ const mockGoals: Goal[] = [
     title: "Read 'Sapiens' Book",
     type: 'long-term',
     category: 'Personal Development',
-    progress: 35,
+    progress: 50,
     tasks: [
       { id: 't1', text: 'Part 1: The Cognitive Revolution', completed: true },
       { id: 't2', text: 'Part 2: The Agricultural Revolution', completed: true },
@@ -41,7 +41,7 @@ const mockGoals: Goal[] = [
     title: 'Learn to Play Guitar',
     type: 'long-term',
     category: 'Lifestyle & Hobbies',
-    progress: 15,
+    progress: 33,
     tasks: [
       { id: 't5', text: 'Master C, G, D chords', completed: true },
       { id: 't6', text: 'Practice strumming patterns', completed: false },
@@ -53,7 +53,7 @@ const mockGoals: Goal[] = [
     title: 'Run a 5k Marathon',
     type: 'long-term',
     category: 'Health & Fitness',
-    progress: 10,
+    progress: 33,
     tasks: [
       { id: 'h1', text: 'Start a couch-to-5k program', completed: true },
       { id: 'h2', text: 'Run 3 times a week', completed: false },
@@ -87,14 +87,23 @@ export const GoalsProvider = ({ children }: { children: ReactNode }) => {
   const [goals, setGoals] = useState<Goal[]>(mockGoals);
 
   const updateTask = (goalId: string, taskId: string, completed: boolean) => {
-    setGoals(prevGoals => 
+    setGoals(prevGoals =>
       prevGoals.map(goal => {
         if (goal.id === goalId) {
+          const updatedTasks = goal.tasks.map(task =>
+            task.id === taskId ? { ...task, completed } : task
+          );
+
+          const completedTasks = updatedTasks.filter(t => t.completed).length;
+          const newProgress =
+            updatedTasks.length > 0
+              ? Math.round((completedTasks / updatedTasks.length) * 100)
+              : 0;
+
           return {
             ...goal,
-            tasks: goal.tasks.map(task => 
-              task.id === taskId ? { ...task, completed } : task
-            ),
+            tasks: updatedTasks,
+            progress: newProgress,
           };
         }
         return goal;

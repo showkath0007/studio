@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useMemo, useCallback, useEffect } from 'react';
+import { useMemo, useCallback, useEffect, useState } from 'react';
 import type { Goal } from '@/lib/types';
 import {
   Dialog,
@@ -33,30 +33,23 @@ export default function GoalDetailDialog({
   open,
   onOpenChange,
 }: GoalDetailDialogProps) {
-  const { updateTask, setGoals } = useGoals();
+  if (!goal) {
+    return null;
+  }
+
+  const { updateTask } = useGoals();
   const { toast } = useToast();
   const { triggerConfetti } = useConfetti();
   const { addPoints } = usePoints();
-
-  const wasCompleted = useMemo(() => {
-    if (!goal) return false;
-    const completedTasks = goal.tasks.filter((t) => t.completed).length;
-    const progress =
-      goal.tasks.length > 0
-        ? Math.round((completedTasks / goal.tasks.length) * 100)
-        : goal.progress || 0;
-    return progress === 100;
-  }, [goal]);
+  const [wasCompleted, setWasCompleted] = useState(goal.progress === 100);
 
   const progress = useMemo(() => {
-    if (!goal) return 0;
     if (goal.tasks.length === 0) return goal.progress || 0;
     const completedTasks = goal.tasks.filter((t) => t.completed).length;
     return Math.round((completedTasks / goal.tasks.length) * 100);
   }, [goal]);
 
   useEffect(() => {
-    if (!goal) return;
     const isCompleted = progress === 100;
     if (isCompleted && !wasCompleted) {
       const points = goal.type === 'long-term' ? 100 : 10;
@@ -66,6 +59,9 @@ export default function GoalDetailDialog({
         title: '🎉 Goal Completed! 🎉',
         description: `You've earned ${points} points for completing "${goal.title}". Keep it up!`,
       });
+      setWasCompleted(true);
+    } else if (!isCompleted && wasCompleted) {
+      setWasCompleted(false);
     }
   }, [progress, wasCompleted, goal, addPoints, triggerConfetti, toast]);
 
@@ -77,17 +73,14 @@ export default function GoalDetailDialog({
   const handleCompleteGoal = useCallback(() => {
     if (!goal) return;
 
-    // This will mark all tasks as complete, which will trigger the useEffect
     goal.tasks.forEach(task => {
       if (!task.completed) {
         updateTask(goal.id, task.id, true);
       }
     });
 
-    onOpenChange(false); // Close dialog on completion
+    onOpenChange(false);
   }, [goal, updateTask, onOpenChange]);
-
-  if (!goal) return null;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

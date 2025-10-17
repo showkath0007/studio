@@ -29,6 +29,7 @@ interface GoalCardProps {
 
 export default function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
   const { updateTask } = useGoals();
+  const [wasCompleted, setWasCompleted] = useState(goal.progress === 100);
 
   const progress = useMemo(() => {
     if (!goal) return 0;
@@ -43,13 +44,14 @@ export default function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
   const handleTaskToggle = (taskId: string, checked: boolean) => {
     updateTask(goal.id, taskId, checked);
   };
-  
-  const wasCompleted = useMemo(() => progress === 100, []);
 
   useEffect(() => {
     const isCompleted = progress === 100;
     if (isCompleted && !wasCompleted) {
       onGoalComplete(goal);
+      setWasCompleted(true);
+    } else if (!isCompleted && wasCompleted) {
+      setWasCompleted(false);
     }
   }, [progress, wasCompleted, goal, onGoalComplete]);
 
