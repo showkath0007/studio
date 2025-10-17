@@ -4,13 +4,6 @@
 import AddGoalDialog from '@/components/goals/add-goal-dialog';
 import GoalCard from '@/components/dashboard/goal-card';
 import type { Goal } from '@/lib/types';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { usePoints } from '@/components/points/points-provider';
@@ -62,31 +55,6 @@ const mockGoals: Goal[] = [
     ],
   },
   {
-    id: 'g4',
-    title: 'Launch a Side Project',
-    type: 'long-term',
-    category: 'Career & Education',
-    progress: 0,
-    tasks: [
-      { id: 'p1', text: 'Brainstorm ideas', completed: false },
-      { id: 'p2', text: 'Create a business plan', completed: false },
-      { id: 'p3', text: 'Develop MVP', completed: false },
-      { id: 'p4', text: 'Market the project', completed: false },
-    ],
-  },
-  {
-    id: 'g5',
-    title: 'Save ₹10 lakhs',
-    type: 'long-term',
-    category: 'Financial',
-    progress: 20,
-    tasks: [
-      { id: 'f1', text: 'Open a high-yield savings account', completed: true },
-      { id: 'f2', text: 'Set up automatic monthly transfers', completed: true },
-      { id: 'f3', text: 'Track monthly progress', completed: false },
-    ],
-  },
-  {
     id: 'g6',
     title: 'Run a 5k Marathon',
     type: 'long-term',
@@ -112,34 +80,8 @@ const mockGoals: Goal[] = [
   },
 ];
 
-const longTermCategories = [
-  'All',
-  'Career & Education',
-  'Financial',
-  'Health & Fitness',
-  'Personal Development',
-  'Relationships & Social',
-  'Lifestyle & Hobbies',
-  'Spiritual & Mental Well-being',
-  'Other',
-];
-
-const dailyCategories = [
-  'All',
-  'Health & Fitness',
-  'Work & Productivity',
-  'Learning & Growth',
-  'Finance',
-  'Personal & Mental Wellness',
-  'Social & Relationships',
-  'Passion & Creativity',
-  'Other',
-];
-
 export default function GoalsPage() {
   const [goals, setGoals] = useState<Goal[]>(mockGoals);
-  const [longTermFilter, setLongTermFilter] = useState('All');
-  const [dailyFilter, setDailyFilter] = useState('All');
   const [isAddGoalOpen, setIsAddGoalOpen] = useState(false);
   const { addPoints } = usePoints();
   const { toast } = useToast();
@@ -160,29 +102,20 @@ export default function GoalsPage() {
     setIsAddGoalOpen(false);
   };
 
-  const filteredLongTermGoals = goals.filter(
-    (g) =>
-      g.type === 'long-term' &&
-      (longTermFilter === 'All' || g.category === longTermFilter)
-  );
-
-  const filteredDailyGoals = goals.filter(
-    (g) =>
-      g.type === 'daily' &&
-      (dailyFilter === 'All' || g.category === dailyFilter)
-  );
+  const longTermGoals = goals.filter((g) => g.type === 'long-term');
+  const dailyGoals = goals.filter((g) => g.type === 'daily');
 
   return (
     <div className="flex flex-col gap-8">
-      <div>
-        <h1 className="text-3xl font-bold font-headline tracking-tight">
-          Your Forest of Goals
-        </h1>
-        <p className="text-muted-foreground">
-          Nurture your ambitions and watch them grow.
-        </p>
-      </div>
-      <div className="flex justify-end">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold font-headline tracking-tight">
+            Your Forest of Goals
+          </h1>
+          <p className="text-muted-foreground">
+            Nurture your ambitions and watch them grow.
+          </p>
+        </div>
         <AddGoalDialog
           open={isAddGoalOpen}
           onOpenChange={setIsAddGoalOpen}
@@ -193,25 +126,12 @@ export default function GoalsPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="text-2xl font-bold font-headline">Long-term Goals</h2>
-            <Select value={longTermFilter} onValueChange={setLongTermFilter}>
-              <SelectTrigger className="w-[200px]">
-                <SelectValue placeholder="Filter by category" />
-              </SelectTrigger>
-              <SelectContent>
-                {longTermCategories.map((cat) => (
-                  <SelectItem key={cat} value={cat}>
-                    {cat}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          {filteredLongTermGoals.length > 0 ? (
+        {/* Long-term Goals Section */}
+        <section className="space-y-6">
+          <h2 className="text-2xl font-bold font-headline">Long-term Goals</h2>
+          {longTermGoals.length > 0 ? (
             <div className="space-y-4">
-              {filteredLongTermGoals.map((goal) => (
+              {longTermGoals.map((goal) => (
                 <GoalCard
                   key={goal.id}
                   goal={goal}
@@ -221,30 +141,17 @@ export default function GoalsPage() {
             </div>
           ) : (
             <p className="text-muted-foreground">
-              No long-term goals in this category yet.
+              No long-term goals yet. Add one to get started!
             </p>
           )}
-        </div>
+        </section>
 
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="text-2xl font-bold font-headline">Daily Goals</h2>
-            <Select value={dailyFilter} onValueChange={setDailyFilter}>
-              <SelectTrigger className="w-[200px]">
-                <SelectValue placeholder="Filter by category" />
-              </SelectTrigger>
-              <SelectContent>
-                {dailyCategories.map((cat) => (
-                  <SelectItem key={cat} value={cat}>
-                    {cat}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          {filteredDailyGoals.length > 0 ? (
+        {/* Daily Goals Section */}
+        <section className="space-y-6">
+          <h2 className="text-2xl font-bold font-headline">Daily Goals</h2>
+          {dailyGoals.length > 0 ? (
             <div className="space-y-4">
-              {filteredDailyGoals.map((goal) => (
+              {dailyGoals.map((goal) => (
                 <GoalCard
                   key={goal.id}
                   goal={goal}
@@ -254,10 +161,10 @@ export default function GoalsPage() {
             </div>
           ) : (
             <p className="text-muted-foreground">
-              No daily goals in this category yet.
+              No daily goals yet. Add one to build good habits!
             </p>
           )}
-        </div>
+        </section>
       </div>
     </div>
   );
