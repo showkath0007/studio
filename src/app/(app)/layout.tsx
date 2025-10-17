@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { Coins, Heart, LayoutDashboard, Settings } from 'lucide-react';
+import { Coins, Heart, LayoutDashboard, Settings, Target } from 'lucide-react';
 
 import {
   SidebarProvider,
@@ -17,13 +17,13 @@ import {
 } from '@/components/ui/sidebar';
 import { Icons } from '@/components/icons';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   const navItems = [
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/goals', label: 'Goals', icon: Target },
     { href: '/finance', label: 'Finance', icon: Coins },
     { href: '/hobbies', label: 'Hobbies', icon: Heart },
     { href: '/settings', label: 'Settings', icon: Settings },

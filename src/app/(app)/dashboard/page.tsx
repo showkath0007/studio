@@ -1,7 +1,7 @@
-import GoalCard from '@/components/dashboard/goal-card';
-import type { Goal } from '@/lib/types';
 import OverallProgress from '@/components/dashboard/overall-progress';
+import type { Goal } from '@/lib/types';
 
+// The mockGoals data is now primarily used for the OverallProgress component on the dashboard.
 const mockGoals: Goal[] = [
   {
     id: 'g1',
@@ -58,47 +58,18 @@ const mockGoals: Goal[] = [
 ];
 
 export default function DashboardPage() {
-  const dailyGoals = mockGoals.filter((g) => g.type === 'daily');
-  const longTermGoals = mockGoals.filter((g) => g.type === 'long-term');
-
   return (
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="text-3xl font-bold font-headline tracking-tight">
-          Your Forest of Goals
+          Dashboard
         </h1>
         <p className="text-muted-foreground">
-          Nurture your ambitions and watch them grow.
+          A high-level overview of your progress.
         </p>
       </div>
 
       <OverallProgress goals={mockGoals} />
-
-      <div className="space-y-6">
-        <h2 className="text-2xl font-bold font-headline">Long-term Goals</h2>
-        {longTermGoals.length > 0 ? (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {longTermGoals.map((goal) => (
-              <GoalCard key={goal.id} goal={goal} />
-            ))}
-          </div>
-        ) : (
-          <p className="text-muted-foreground">No long-term goals yet.</p>
-        )}
-      </div>
-
-      <div className="space-y-6">
-        <h2 className="text-2xl font-bold font-headline">Daily Goals</h2>
-        {dailyGoals.length > 0 ? (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {dailyGoals.map((goal) => (
-              <GoalCard key={goal.id} goal={goal} />
-            ))}
-          </div>
-        ) : (
-          <p className="text-muted-foreground">No daily goals yet.</p>
-        )}
-      </div>
     </div>
   );
 }
