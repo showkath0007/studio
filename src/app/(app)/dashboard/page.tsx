@@ -75,8 +75,8 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <RankMeter />
       <OverallProgress goals={mockGoals} />
+      <RankMeter />
     </div>
   );
 }
