@@ -52,10 +52,10 @@ const expenseSchema = z.object({
 });
 
 const initialExpenses: Expense[] = [
-  { id: 'e1', description: 'Weekly groceries', amount: 75.4, category: 'Groceries', date: '2023-10-23' },
-  { id: 'e2', description: 'Movie tickets', amount: 25.0, category: 'Entertainment', date: '2023-10-21' },
-  { id: 'e3', description: 'Gasoline', amount: 50.0, category: 'Transport', date: '2023-10-20' },
-  { id: 'e4', description: 'Electricity Bill', amount: 120.0, category: 'Utilities', date: '2023-10-15' },
+  { id: 'e1', description: 'Weekly groceries', amount: 5500, category: 'Groceries', date: '2023-10-23' },
+  { id: 'e2', description: 'Movie tickets', amount: 1500, category: 'Entertainment', date: '2023-10-21' },
+  { id: 'e3', description: 'Gasoline', amount: 3000, category: 'Transport', date: '2023-10-20' },
+  { id: 'e4', description: 'Electricity Bill', amount: 8000, category: 'Utilities', date: '2023-10-15' },
 ];
 
 export default function ExpenseTracker() {
@@ -116,7 +116,7 @@ export default function ExpenseTracker() {
               <div className="grid grid-cols-1 gap-4 md:grid-cols-5">
                 <FormField control={form.control} name="amount" render={({ field }) => (
                   <FormItem className="md:col-span-2">
-                    <FormLabel>Amount ($)</FormLabel>
+                    <FormLabel>Amount (₹)</FormLabel>
                     <FormControl><Input type="number" placeholder="0.00" step="0.01" {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
@@ -175,7 +175,7 @@ export default function ExpenseTracker() {
                         <div className="text-xs text-muted-foreground sm:hidden">{expense.category} - {expense.date}</div>
                       </TableCell>
                       <TableCell className="hidden sm:table-cell">{expense.category}</TableCell>
-                      <TableCell className="text-right">${expense.amount.toFixed(2)}</TableCell>
+                      <TableCell className="text-right">₹{expense.amount.toFixed(2)}</TableCell>
                     </TableRow>
                   ))
                 )}

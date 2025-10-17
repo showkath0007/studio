@@ -19,14 +19,14 @@ import {
 import { Skeleton } from '../ui/skeleton';
 
 const sampleSpendingData = `
-- 2023-10-23, $75.40, Groceries
-- 2023-10-21, $25.00, Entertainment
-- 2023-10-20, $50.00, Transport
-- 2023-10-15, $120.00, Utilities
-- 2023-10-14, $15.50, Entertainment (Coffee)
-- 2023-10-12, $85.00, Groceries
-- 2023-10-10, $30.00, Other (Online subscription)
-- 2023-10-05, $45.00, Transport (Ride share)
+- 2023-10-23, ₹5500, Groceries
+- 2023-10-21, ₹1500, Entertainment
+- 2023-10-20, ₹3000, Transport
+- 2023-10-15, ₹8000, Utilities
+- 2023-10-14, ₹350, Entertainment (Coffee)
+- 2023-10-12, ₹6000, Groceries
+- 2023-10-10, ₹2000, Other (Online subscription)
+- 2023-10-05, ₹2500, Transport (Ride share)
 `;
 
 export default function AiAdvisor() {
