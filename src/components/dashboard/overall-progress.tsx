@@ -1,3 +1,4 @@
+
 'use client';
 import { useMemo } from 'react';
 import type { Goal } from '@/lib/types';
@@ -54,7 +55,7 @@ export default function OverallProgress({ goals }: OverallProgressProps) {
             strokeWidth={12}
           >
             <div className="absolute flex flex-col items-center justify-center">
-              <Target className="h-10 w-10 text-primary opacity-75" />
+              <Target className="h-10 w-10 animate-pulse text-primary opacity-75" />
               <span className="mt-1 text-2xl font-bold">{overallProgress}%</span>
             </div>
           </CircularProgress>
@@ -84,6 +85,20 @@ export default function OverallProgress({ goals }: OverallProgressProps) {
           ))}
         </div>
       </CardContent>
+      <style jsx>{`
+        @keyframes pulse {
+          0%,
+          100% {
+            transform: scale(1);
+          }
+          50% {
+            transform: scale(1.1);
+          }
+        }
+        .animate-pulse {
+          animation: pulse 2.5s infinite ease-in-out;
+        }
+      `}</style>
     </Card>
   );
 }
