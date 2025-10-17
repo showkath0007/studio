@@ -4,6 +4,7 @@
 import { useMemo } from 'react';
 import { useGoals } from '@/components/goals/goals-provider';
 import { useHobbies } from '@/components/hobbies/hobbies-provider';
+import { useStudy } from '@/components/study/study-provider';
 import {
   Tooltip,
   TooltipContent,
@@ -25,6 +26,7 @@ const moodTooltips = [
 export function MoodTracker() {
   const { goals } = useGoals();
   const { hobbies } = useHobbies();
+  const { studyTopics } = useStudy();
 
   const overallProgress = useMemo(() => {
     // Calculate goal progress
@@ -32,7 +34,6 @@ export function MoodTracker() {
     if (goals.length > 0) {
       const totalGoalProgress = goals.reduce((sum, goal) => {
         if (goal.tasks.length === 0) {
-          // If a goal has no tasks, consider its own progress value, defaulting to 0 or 100
           return sum + (goal.progress === 100 ? 100 : (goal.progress || 0));
         }
         const completedTasks = goal.tasks.filter((t) => t.completed).length;
@@ -58,16 +59,34 @@ export function MoodTracker() {
           : 0;
     }
 
-    // Average the two, but give a score even if one is empty
+    // Calculate study progress
+    let studyProgress = 0;
+    if (studyTopics.length > 0) {
+      const totalMinutesLogged = studyTopics.reduce(
+        (sum, topic) => sum + topic.log.reduce((a, b) => a + b, 0),
+        0
+      );
+      const totalMinutesGoal = studyTopics.reduce(
+        (sum, topic) => sum + topic.weeklyGoal * 60,
+        0
+      );
+      studyProgress =
+        totalMinutesGoal > 0
+          ? Math.min(100, (totalMinutesLogged / totalMinutesGoal) * 100)
+          : 0;
+    }
+
+    // Average all progresses
     const validProgresses = [];
     if (goals.length > 0) validProgresses.push(goalProgress);
     if (hobbies.length > 0) validProgresses.push(hobbyProgress);
+    if (studyTopics.length > 0) validProgresses.push(studyProgress);
 
     if (validProgresses.length === 0) return 0;
     
     const totalAverage = validProgresses.reduce((sum, p) => sum + p, 0) / validProgresses.length;
     return totalAverage;
-  }, [goals, hobbies]);
+  }, [goals, hobbies, studyTopics]);
   
   const roundedProgress = Math.round(overallProgress);
 

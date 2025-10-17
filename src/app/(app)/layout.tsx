@@ -2,7 +2,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { TrendingUp, Trophy, LayoutDashboard, Settings, Target, Heart } from 'lucide-react';
+import { TrendingUp, Trophy, LayoutDashboard, Settings, Target, Heart, BookOpen } from 'lucide-react';
 
 import {
   SidebarProvider,
@@ -26,6 +26,7 @@ import { CurrencyProvider } from '@/components/finance/currency-provider';
 import { MoodTracker } from '@/components/mood/mood-tracker';
 import { GoalsProvider } from '@/components/goals/goals-provider';
 import { HobbiesProvider } from '@/components/hobbies/hobbies-provider';
+import { StudyProvider } from '@/components/study/study-provider';
 import PageTransition from '@/components/page-transition';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
@@ -34,6 +35,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const navItems = [
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, color: 'text-sky-500' },
     { href: '/goals', label: 'Goals', icon: Target, color: 'text-red-500' },
+    { href: '/study', label: 'Study', icon: BookOpen, color: 'text-green-500' },
     { href: '/finance', label: 'Finance', icon: TrendingUp, color: 'text-amber-500' },
     { href: '/hobbies', label: 'Hobbies', icon: Heart, color: 'text-rose-500' },
     { href: '/leaderboard', label: 'Leaderboard', icon: Trophy, color: 'text-purple-500' },
@@ -47,74 +49,76 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <CurrencyProvider>
             <GoalsProvider>
               <HobbiesProvider>
-                <SidebarProvider>
-                  <Sidebar>
-                    <SidebarHeader>
-                      <div className="flex items-center gap-2 px-2">
-                        <Icons.logo className="h-8 w-8 text-primary" />
-                        <span className="text-xl font-semibold font-headline">
-                          Klaryntis
-                        </span>
-                      </div>
-                    </SidebarHeader>
-                    <SidebarContent>
-                      <SidebarMenu>
-                        {navItems.map((item) => (
-                          <SidebarMenuItem key={item.href}>
-                            <SidebarMenuButton
-                              asChild
-                              isActive={pathname.startsWith(item.href)}
-                              tooltip={{
-                                children: item.label,
-                                side: 'right',
-                                align: 'center',
-                              }}
-                            >
-                              <a href={item.href}>
-                                <item.icon className={`transition-transform duration-300 group-hover/menu-item:scale-110 ${item.color}`} />
-                                <span>{item.label}</span>
-                              </a>
-                            </SidebarMenuButton>
-                          </SidebarMenuItem>
-                        ))}
-                      </SidebarMenu>
-                    </SidebarContent>
-                    <SidebarFooter>
-                      <div className="flex items-center gap-3 p-2">
-                        <Avatar className="h-9 w-9">
-                          <AvatarImage
-                            src="https://picsum.photos/seed/user/100/100"
-                            data-ai-hint="person face"
-                          />
-                          <AvatarFallback>U</AvatarFallback>
-                        </Avatar>
-                        <div className="flex flex-col">
-                          <span className="text-sm font-medium">User</span>
-                          <span className="text-xs text-muted-foreground">
-                            user@klaryntis.com
+                <StudyProvider>
+                  <SidebarProvider>
+                    <Sidebar>
+                      <SidebarHeader>
+                        <div className="flex items-center gap-2 px-2">
+                          <Icons.logo className="h-8 w-8 text-primary" />
+                          <span className="text-xl font-semibold font-headline">
+                            Klaryntis
                           </span>
                         </div>
-                      </div>
-                    </SidebarFooter>
-                  </Sidebar>
-                  <SidebarInset>
-                    <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-card/80 px-4 backdrop-blur-sm lg:h-[60px] lg:px-6">
-                      <SidebarTrigger className="md:hidden" />
-                      <div className="w-full flex-1">
-                        {/* Future top bar content can go here */}
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="hidden text-sm font-medium sm:inline-block">Hello, User!</span>
-                      </div>
-                      <ThemeToggle />
-                      <MoodTracker />
-                      <PointsDisplay />
-                    </header>
-                    <main className="flex-1 p-4 sm:p-6">
-                      <PageTransition>{children}</PageTransition>
-                    </main>
-                  </SidebarInset>
-                </SidebarProvider>
+                      </SidebarHeader>
+                      <SidebarContent>
+                        <SidebarMenu>
+                          {navItems.map((item) => (
+                            <SidebarMenuItem key={item.href}>
+                              <SidebarMenuButton
+                                asChild
+                                isActive={pathname.startsWith(item.href)}
+                                tooltip={{
+                                  children: item.label,
+                                  side: 'right',
+                                  align: 'center',
+                                }}
+                              >
+                                <a href={item.href}>
+                                  <item.icon className={`transition-transform duration-300 group-hover/menu-item:scale-110 ${item.color}`} />
+                                  <span>{item.label}</span>
+                                </a>
+                              </SidebarMenuButton>
+                            </SidebarMenuItem>
+                          ))}
+                        </SidebarMenu>
+                      </SidebarContent>
+                      <SidebarFooter>
+                        <div className="flex items-center gap-3 p-2">
+                          <Avatar className="h-9 w-9">
+                            <AvatarImage
+                              src="https://picsum.photos/seed/user/100/100"
+                              data-ai-hint="person face"
+                            />
+                            <AvatarFallback>U</AvatarFallback>
+                          </Avatar>
+                          <div className="flex flex-col">
+                            <span className="text-sm font-medium">User</span>
+                            <span className="text-xs text-muted-foreground">
+                              user@klaryntis.com
+                            </span>
+                          </div>
+                        </div>
+                      </SidebarFooter>
+                    </Sidebar>
+                    <SidebarInset>
+                      <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-card/80 px-4 backdrop-blur-sm lg:h-[60px] lg:px-6">
+                        <SidebarTrigger className="md:hidden" />
+                        <div className="w-full flex-1">
+                          {/* Future top bar content can go here */}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="hidden text-sm font-medium sm:inline-block">Hello, User!</span>
+                        </div>
+                        <ThemeToggle />
+                        <MoodTracker />
+                        <PointsDisplay />
+                      </header>
+                      <main className="flex-1 p-4 sm:p-6">
+                        <PageTransition>{children}</PageTransition>
+                      </main>
+                    </SidebarInset>
+                  </SidebarProvider>
+                </StudyProvider>
               </HobbiesProvider>
             </GoalsProvider>
           </CurrencyProvider>

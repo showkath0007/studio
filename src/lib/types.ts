@@ -1,3 +1,4 @@
+
 export type Task = {
   id: string;
   text: string;
@@ -34,4 +35,13 @@ export type Expense = {
     | 'Transport'
     | 'Other';
   date: string;
+};
+
+export type StudyTopic = {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  log: number[]; // in minutes
+  weeklyGoal: number; // in hours
 };
