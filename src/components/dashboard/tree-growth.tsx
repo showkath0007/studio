@@ -1,7 +1,6 @@
 
 'use client';
 
-import { Sprout, TreePine, Leaf } from 'lucide-react';
 import type { SVGProps } from 'react';
 
 const SeedIcon = (props: SVGProps<SVGSVGElement>) => (
@@ -20,11 +19,12 @@ const SeedIcon = (props: SVGProps<SVGSVGElement>) => (
 );
 
 export default function TreeGrowth({ progress }: { progress: number }) {
-  const trunkHeight = Math.min(100, progress * 2);
+  const trunkHeight = Math.min(100, progress * 1.5);
   const leavesScale = progress / 100;
   const branch1Rotation = -30 + progress * 0.1;
   const branch2Rotation = 30 - progress * 0.1;
   const branch3Rotation = -15 + progress * 0.15;
+  const branch4Rotation = 15 - progress * 0.05;
 
   if (progress === 0) {
     return (
@@ -45,27 +45,42 @@ export default function TreeGrowth({ progress }: { progress: number }) {
         style={{ height: `${trunkHeight}%` }}
       />
 
-      {/* Leaves/Canopy */}
-      {progress > 10 && (
-        <div
-          className="absolute top-0 h-8 w-8 rounded-full bg-primary/50 transition-all duration-500 ease-out"
-          style={{
-            transform: `scale(${leavesScale}) translateY(-${trunkHeight * 0.4}px)`,
-            opacity: leavesScale,
-          }}
-        />
-      )}
-      
       {/* Branches */}
-      {progress > 20 && (
-         <div className="absolute bottom-0 w-full h-full" style={{transform: `scale(${leavesScale})`}}>
-            <div className="absolute bottom-1/4 left-1/2 w-0.5 h-1/4 bg-primary/60 origin-bottom" style={{transform: `translateX(-50%) rotate(${branch1Rotation}deg)`}}/>
-            <div className="absolute bottom-1/3 left-1/2 w-0.5 h-1/3 bg-primary/60 origin-bottom" style={{transform: `translateX(-50%) rotate(${branch2Rotation}deg)`}}/>
+      {progress > 10 && (
+         <div className="absolute bottom-0 w-full h-full" style={{transform: `scale(${Math.min(1, leavesScale + 0.2)})`}}>
+            {/* Branch 1 */}
+            <div className="absolute bottom-[20%] left-1/2 w-0.5 h-[25%] bg-primary/60 origin-bottom" style={{transform: `translateX(-50%) rotate(${branch1Rotation}deg) scaleY(${Math.max(0, progress-10)/90})`}}/>
+            {/* Branch 2 */}
+            <div className="absolute bottom-[30%] left-1/2 w-0.5 h-[30%] bg-primary/60 origin-bottom" style={{transform: `translateX(-50%) rotate(${branch2Rotation}deg) scaleY(${Math.max(0, progress-20)/80})`}}/>
+             {/* Branch 3 */}
+             {progress > 35 && (
+                 <div className="absolute bottom-[45%] left-1/2 w-0.5 h-[25%] bg-primary/60 origin-bottom" style={{transform: `translateX(-50%) rotate(${branch3Rotation}deg) scaleY(${Math.max(0, progress-35)/65})`}}/>
+             )}
+             {/* Branch 4 */}
              {progress > 50 && (
-                 <div className="absolute bottom-1/2 left-1/2 w-0.5 h-1/4 bg-primary/60 origin-bottom" style={{transform: `translateX(-50%) rotate(${branch3Rotation}deg)`}}/>
+                 <div className="absolute bottom-[55%] left-1/2 w-0.5 h-[20%] bg-primary/60 origin-bottom" style={{transform: `translateX(-50%) rotate(${branch4Rotation}deg) scaleY(${Math.max(0, progress-50)/50})`}}/>
              )}
          </div>
       )}
+
+      {/* Leaves/Canopy */}
+      {progress > 20 && (
+        <div
+          className="absolute -top-1 h-8 w-8"
+          style={{
+            opacity: Math.min(1, (progress-20)/80),
+            transform: `translateY(-${trunkHeight * 0.4}px) scale(${leavesScale})`,
+            transition: 'all 0.5s ease-out'
+          }}
+        >
+            <div className="absolute top-1/2 left-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/50" />
+            <div className="absolute top-1/4 left-1/4 h-4 w-4 rounded-full bg-primary/40" />
+            <div className="absolute top-1/4 right-1/4 h-4 w-4 rounded-full bg-primary/40" />
+            <div className="absolute bottom-1/4 left-1/3 h-3 w-3 rounded-full bg-primary/30" />
+            <div className="absolute bottom-1/4 right-1/3 h-3 w-3 rounded-full bg-primary/30" />
+        </div>
+      )}
+
        <style jsx>{`
         @keyframes pulse {
           0%, 100% {
