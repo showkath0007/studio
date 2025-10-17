@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import type { Goal } from '@/lib/types';
 import { useGoals } from '@/components/goals/goals-provider';
 import {
@@ -29,30 +29,30 @@ interface GoalCardProps {
 
 export default function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
   const { updateTask } = useGoals();
-  const [isCompleted, setIsCompleted] = useState(false);
 
   const progress = useMemo(() => {
+    if (!goal) return 0;
     if (goal.tasks.length === 0) {
-      return goal.progress === 100 ? 100 : goal.progress || 0;
+      return goal.progress || 0;
     }
     const completedTasks = goal.tasks.filter((t) => t.completed).length;
     return Math.round((completedTasks / goal.tasks.length) * 100);
-  }, [goal.tasks, goal.progress]);
+  }, [goal]);
 
-  useEffect(() => {
-    // A separate effect to handle the completion logic.
-    // This depends only on the calculated progress.
-    if (progress === 100 && !isCompleted) {
-      onGoalComplete(goal);
-      setIsCompleted(true);
-    } else if (progress < 100 && isCompleted) {
-      setIsCompleted(false);
-    }
-  }, [progress, goal, onGoalComplete, isCompleted]);
 
   const handleTaskToggle = (taskId: string, checked: boolean) => {
     updateTask(goal.id, taskId, checked);
   };
+  
+  const wasCompleted = useMemo(() => progress === 100, []);
+
+  useEffect(() => {
+    const isCompleted = progress === 100;
+    if (isCompleted && !wasCompleted) {
+      onGoalComplete(goal);
+    }
+  }, [progress, wasCompleted, goal, onGoalComplete]);
+
 
   return (
     <Card className="flex flex-col h-full">

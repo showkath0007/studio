@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useCallback } from 'react';
 import type { Goal } from '@/lib/types';
 import {
   Dialog,
@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
+  DialogFooter,
 } from '@/components/ui/dialog';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
@@ -16,6 +17,10 @@ import TreeGrowth from './tree-growth';
 import { Checkbox } from '../ui/checkbox';
 import { Label } from '../ui/label';
 import { useGoals } from '../goals/goals-provider';
+import { Button } from '../ui/button';
+import { useToast } from '@/hooks/use-toast';
+import { useConfetti } from '../points/confetti-provider';
+import { usePoints } from '../points/points-provider';
 
 interface GoalDetailDialogProps {
   goal: Goal | null;
@@ -28,10 +33,14 @@ export default function GoalDetailDialog({
   open,
   onOpenChange,
 }: GoalDetailDialogProps) {
-  const { updateTask } = useGoals();
+  const { updateTask, setGoals } = useGoals();
+  const { toast } = useToast();
+  const { triggerConfetti } = useConfetti();
+  const { addPoints } = usePoints();
 
   const progress = useMemo(() => {
-    if (!goal || goal.tasks.length === 0) return 0;
+    if (!goal) return 0;
+    if (goal.tasks.length === 0) return goal.progress || 0;
     const completedTasks = goal.tasks.filter((t) => t.completed).length;
     return Math.round((completedTasks / goal.tasks.length) * 100);
   }, [goal]);
@@ -41,6 +50,32 @@ export default function GoalDetailDialog({
   const handleTaskToggle = (taskId: string, checked: boolean) => {
     updateTask(goal.id, taskId, checked);
   };
+
+  const handleCompleteGoal = useCallback(() => {
+    if (!goal) return;
+
+    setGoals((prevGoals) =>
+      prevGoals.map((g) => {
+        if (g.id === goal.id) {
+          return {
+            ...g,
+            tasks: g.tasks.map((t) => ({ ...t, completed: true })),
+          };
+        }
+        return g;
+      })
+    );
+
+    const points = goal.type === 'long-term' ? 100 : 10;
+    addPoints(points);
+    triggerConfetti();
+    toast({
+      title: '🎉 Goal Completed! 🎉',
+      description: `You've earned ${points} points for completing "${goal.title}". Keep it up!`,
+    });
+
+    onOpenChange(false); // Close dialog on completion
+  }, [goal, setGoals, addPoints, triggerConfetti, toast, onOpenChange]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -99,6 +134,11 @@ export default function GoalDetailDialog({
             </div>
           )}
         </div>
+        <DialogFooter>
+          {progress < 100 && (
+            <Button onClick={handleCompleteGoal}>Complete Goal</Button>
+          )}
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
