@@ -28,6 +28,9 @@ import PageTransition from '@/components/page-transition';
 import { FirebaseClientProvider, useUser, useFirestore, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { useDoc } from '@/firebase/firestore/use-doc';
+import { GoalsProvider } from '@/components/goals/goals-provider';
+import { HobbiesProvider } from '@/components/hobbies/hobbies-provider';
+import { StudyProvider } from '@/components/study/study-provider';
 
 function AppLayoutContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -133,7 +136,13 @@ function AppLayoutContent({ children }: { children: React.ReactNode }) {
                     <span className="hidden text-sm font-medium sm:inline-block">Hello, {displayName}!</span>
                   </div>
                   <ThemeToggle />
-                  <MoodTracker />
+                  <GoalsProvider>
+                    <HobbiesProvider>
+                      <StudyProvider>
+                        <MoodTracker />
+                      </StudyProvider>
+                    </HobbiesProvider>
+                  </GoalsProvider>
                   <PointsDisplay />
                 </header>
                 <main className="flex-1 overflow-y-auto p-4 sm:p-6">
