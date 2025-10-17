@@ -66,6 +66,8 @@ const goalSchema = z.object({
   type: z.enum(['long-term', 'daily']),
   category: z.string().min(1, 'Please select a category.'),
   dueDate: z.date().optional(),
+  startTime: z.string().optional(),
+  endTime: z.string().optional(),
   tasks: z.array(z.object({ 
     text: z.string().min(1, 'Task cannot be empty.'),
     dueDate: z.date().optional(),
@@ -224,6 +226,36 @@ export default function AddGoalDialog({
                 )}
               />
             </div>
+            {goalType === 'daily' && (
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="startTime"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Start Time</FormLabel>
+                      <FormControl>
+                        <Input type="time" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="endTime"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>End Time</FormLabel>
+                      <FormControl>
+                        <Input type="time" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            )}
             <FormField
               control={form.control}
               name="category"

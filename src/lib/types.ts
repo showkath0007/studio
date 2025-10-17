@@ -14,6 +14,8 @@ export type Goal = {
   progress: number;
   tasks: Task[];
   dueDate?: Date;
+  startTime?: string;
+  endTime?: string;
 };
 
 export type Hobby = {

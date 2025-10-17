@@ -23,8 +23,8 @@ import TreeGrowth from './tree-growth';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { showNotification } from '@/lib/notifications';
-import { formatDistanceToNow, isToday, isPast } from 'date-fns';
-import { CalendarIcon } from 'lucide-react';
+import { format, formatDistanceToNow, isToday, isPast } from 'date-fns';
+import { CalendarIcon, ClockIcon } from 'lucide-react';
 
 interface GoalCardProps {
   goal: Goal;
@@ -124,9 +124,17 @@ export default function GoalCard({ goal, onGoalComplete }: GoalCardProps) {
             <CardTitle className="font-headline text-lg pr-4">
               {goal.title}
             </CardTitle>
-            <Badge variant="secondary" className="w-fit">
-              {goal.category}
-            </Badge>
+            <div className="flex gap-2 flex-wrap">
+              <Badge variant="secondary" className="w-fit">
+                {goal.category}
+              </Badge>
+              {goal.type === 'daily' && goal.startTime && goal.endTime && (
+                <Badge variant="outline" className="flex items-center gap-1">
+                  <ClockIcon className="h-3 w-3" />
+                  {goal.startTime} - {goal.endTime}
+                </Badge>
+              )}
+            </div>
           </div>
           <div className="transition-transform duration-500 hover:scale-110">
             <TreeGrowth progress={progress} />
