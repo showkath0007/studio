@@ -136,29 +136,6 @@ const dailyCategories = [
   'Other',
 ];
 
-const GoalCategorySection = ({
-  title,
-  goals,
-  onGoalComplete,
-}: {
-  title: string;
-  goals: Goal[];
-  onGoalComplete: (goal: Goal) => void;
-}) => {
-  if (goals.length === 0) return null;
-
-  return (
-    <div className="space-y-4">
-      <h3 className="text-xl font-semibold font-headline">{title}</h3>
-      <div className="grid gap-4 md:grid-cols-1">
-        {goals.map((goal) => (
-          <GoalCard key={goal.id} goal={goal} onGoalComplete={onGoalComplete} />
-        ))}
-      </div>
-    </div>
-  );
-};
-
 export default function GoalsPage() {
   const [goals, setGoals] = useState<Goal[]>(mockGoals);
   const [longTermFilter, setLongTermFilter] = useState('All');
@@ -183,41 +160,16 @@ export default function GoalsPage() {
     setIsAddGoalOpen(false);
   };
 
-  const longTermGoals = goals.filter((g) => g.type === 'long-term');
-  const dailyGoals = goals.filter((g) => g.type === 'daily');
-
-  const filteredLongTermGoals =
-    longTermFilter === 'All'
-      ? longTermGoals
-      : longTermGoals.filter((g) => g.category === longTermFilter);
-
-  const filteredDailyGoals =
-    dailyFilter === 'All'
-      ? dailyGoals
-      : dailyGoals.filter((g) => g.category === dailyFilter);
-
-  const longTermGoalsByCategory = filteredLongTermGoals.reduce(
-    (acc, goal) => {
-      const category = goal.category || 'Other';
-      if (!acc[category]) {
-        acc[category] = [];
-      }
-      acc[category].push(goal);
-      return acc;
-    },
-    {} as Record<string, Goal[]>
+  const filteredLongTermGoals = goals.filter(
+    (g) =>
+      g.type === 'long-term' &&
+      (longTermFilter === 'All' || g.category === longTermFilter)
   );
 
-  const dailyGoalsByCategory = filteredDailyGoals.reduce(
-    (acc, goal) => {
-      const category = goal.category || 'Other';
-      if (!acc[category]) {
-        acc[category] = [];
-      }
-      acc[category].push(goal);
-      return acc;
-    },
-    {} as Record<string, Goal[]>
+  const filteredDailyGoals = goals.filter(
+    (g) =>
+      g.type === 'daily' &&
+      (dailyFilter === 'All' || g.category === dailyFilter)
   );
 
   return (
@@ -257,18 +209,15 @@ export default function GoalsPage() {
               </SelectContent>
             </Select>
           </div>
-          {Object.keys(longTermGoalsByCategory).length > 0 ? (
-            <div className="space-y-6">
-              {Object.entries(longTermGoalsByCategory).map(
-                ([category, goals]) => (
-                  <GoalCategorySection
-                    key={category}
-                    title={category}
-                    goals={goals}
-                    onGoalComplete={handleGoalComplete}
-                  />
-                )
-              )}
+          {filteredLongTermGoals.length > 0 ? (
+            <div className="space-y-4">
+              {filteredLongTermGoals.map((goal) => (
+                <GoalCard
+                  key={goal.id}
+                  goal={goal}
+                  onGoalComplete={handleGoalComplete}
+                />
+              ))}
             </div>
           ) : (
             <p className="text-muted-foreground">
@@ -293,18 +242,15 @@ export default function GoalsPage() {
               </SelectContent>
             </Select>
           </div>
-          {Object.keys(dailyGoalsByCategory).length > 0 ? (
-            <div className="space-y-6">
-              {Object.entries(dailyGoalsByCategory).map(
-                ([category, goals]) => (
-                  <GoalCategorySection
-                    key={category}
-                    title={category}
-                    goals={goals}
-                    onGoalComplete={handleGoalComplete}
-                  />
-                )
-              )}
+          {filteredDailyGoals.length > 0 ? (
+            <div className="space-y-4">
+              {filteredDailyGoals.map((goal) => (
+                <GoalCard
+                  key={goal.id}
+                  goal={goal}
+                  onGoalComplete={handleGoalComplete}
+                />
+              ))}
             </div>
           ) : (
             <p className="text-muted-foreground">
