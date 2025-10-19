@@ -8,7 +8,6 @@ import { FirebaseClientProvider } from '@/firebase';
 export const metadata: Metadata = {
   title: 'Klaryntis',
   description: 'Visualize your goals and cultivate your future.',
-  manifest: '/manifest.json',
 };
 
 const alegreya = Alegreya({
@@ -31,7 +30,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#3a7a5e" />
       </head>
       <body
